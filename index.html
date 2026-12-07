@@ -1,0 +1,799 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>stack-prep Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky contents rail on the left, one reading column; each section pairs "how it works" with something to click. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --sunk: #e9edf1;
+  --ink: #15202b;
+  --muted: #55626f;
+  --line: #d5dce3;
+  --accent: #0b7285;       /* meter teal */
+  --accent-soft: #d7eef2;
+  --spark: #c2410c;        /* electricity amber-orange, used sparingly */
+  --spark-soft: #fde9dc;
+  --good: #15803d; --good-soft: #dcfce7;
+  --bad: #b91c1c;  --bad-soft: #fee2e2;
+  --warn: #a16207; --warn-soft: #fef3c7;
+  --code-bg: #17212b; --code-ink: #e6edf3; --code-dim: #8b9bab; --code-key: #7dd3fc; --code-str: #fdba74;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f161d; --surface: #16202a; --sunk: #1c2833; --ink: #e5ebf0; --muted: #9aa8b5; --line: #2b3a47;
+    --accent: #5cc8d9; --accent-soft: #123640; --spark: #fb923c; --spark-soft: #3a2214;
+    --good: #4ade80; --good-soft: #12301f; --bad: #f87171; --bad-soft: #3a1717; --warn: #facc15; --warn-soft: #3a3110;
+    --code-bg: #0a1016;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f161d; --surface: #16202a; --sunk: #1c2833; --ink: #e5ebf0; --muted: #9aa8b5; --line: #2b3a47;
+  --accent: #5cc8d9; --accent-soft: #123640; --spark: #fb923c; --spark-soft: #3a2214;
+  --good: #4ade80; --good-soft: #12301f; --bad: #f87171; --bad-soft: #3a1717; --warn: #facc15; --warn-soft: #3a3110;
+  --code-bg: #0a1016;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 500; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--accent); }
+code, pre, kbd { font-family: var(--f-mono); font-size: 0.86em; }
+:not(pre) > code { background: var(--sunk); padding: 0.1em 0.35em; border-radius: 4px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.eyebrow { font: 600 0.75rem/1 var(--f-body); text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+.shell { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 56px; padding-block: 48px 96px; }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+.rail a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 6px; border-left: 2px solid transparent; }
+.rail a:hover { color: var(--ink); background: var(--sunk); }
+.rail a.on { color: var(--ink); border-left-color: var(--accent); background: var(--surface); }
+.rail .eyebrow { padding: 0 10px 10px; }
+main { display: flex; flex-direction: column; gap: 88px; min-width: 0; }
+section { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 24px; }
+.lede { font-size: 1.12rem; color: var(--muted); }
+
+/* hero */
+.hero { display: flex; flex-direction: column; gap: 18px; }
+.meter { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.85rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+.dot.warn { background: var(--warn); }
+
+/* panels */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+pre.code { background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; border-radius: var(--r); overflow-x: auto; margin: 0; line-height: 1.55; }
+pre.code .c { color: var(--code-dim); } pre.code .k { color: var(--code-key); } pre.code .s { color: var(--code-str); }
+.code-label { font: 600 0.72rem/1 var(--f-body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+
+/* stack */
+.stack { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.layers { display: flex; flex-direction: column; gap: 6px; }
+.layer { text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.layer small { color: var(--muted); font-size: 0.75rem; }
+.layer[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.layer .where { font: 500 0.68rem/1 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; background: var(--sunk); color: var(--muted); }
+.layer .where.server { background: var(--spark-soft); color: var(--spark); }
+.layer .where.browser { background: var(--accent-soft); color: var(--accent); }
+.detail { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compare div { padding: 12px 14px; border-radius: 8px; background: var(--sunk); }
+.compare b { display: block; font: 600 0.72rem/1 var(--f-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+
+/* timeline */
+.steps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding-bottom: 22px; position: relative; }
+.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); color: var(--accent); display: grid; place-items: center; font: 700 0.9rem/1 var(--f-display); z-index: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 34px; bottom: 0; width: 2px; background: var(--line); }
+.steps .body { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+
+/* tree */
+.tree { font-family: var(--f-mono); font-size: 0.88rem; display: flex; flex-direction: column; gap: 2px; }
+.tree button { text-align: left; background: none; border: 0; padding: 5px 8px; border-radius: 6px; display: flex; gap: 8px; align-items: baseline; }
+.tree button:hover { background: var(--sunk); }
+.tree button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+.tree .ind1 { padding-left: 26px; } .tree .ind2 { padding-left: 46px; }
+.tree .tag { font-family: var(--f-body); font-size: 0.7rem; color: var(--spark); }
+
+/* round trip */
+.trip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.node { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--surface); display: flex; flex-direction: column; gap: 4px; transition: border-color .2s, background .2s; }
+.node b { font-family: var(--f-display); font-weight: 500; }
+.node small { color: var(--muted); font-size: 0.78rem; }
+.node.lit { border-color: var(--spark); background: var(--spark-soft); }
+.node .side { font: 600 0.66rem/1 var(--f-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-weight: 500; font-size: 0.92rem; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); }
+.tab { border: 0; background: none; padding: 10px 14px; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 500; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.progress { font-size: 0.85rem; color: var(--muted); }
+
+/* demos */
+.demo { display: flex; flex-direction: column; gap: 16px; }
+.stat { border: 1px solid var(--line); border-radius: var(--r); padding: 18px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; max-width: 280px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
+.stat .label { color: var(--muted); font-size: 0.88rem; }
+.stat .value { font: 600 1.6rem/1.2 var(--f-body); }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 500; }
+.badge.green { background: var(--good-soft); color: var(--good); }
+.badge.red { background: var(--bad-soft); color: var(--bad); }
+.badge.zinc { background: var(--sunk); color: var(--muted); }
+.badge.amber { background: var(--warn-soft); color: var(--warn); }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+.field label { font-weight: 500; }
+input[type="range"] { accent-color: var(--accent); width: 100%; max-width: 280px; }
+select, input[type="date"] { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+.state { font-family: var(--f-mono); font-size: 0.84rem; background: var(--sunk); border-radius: 8px; padding: 12px 14px; white-space: pre; overflow-x: auto; }
+.flash { animation: flash .6s ease; }
+@keyframes flash { from { background: var(--spark-soft); } to { background: var(--sunk); } }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; }
+th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; }
+th button { background: none; border: 0; padding: 0; font-weight: 600; display: inline-flex; gap: 4px; align-items: center; }
+th .arrow { color: var(--muted); font-size: 0.75rem; width: 10px; }
+
+.keybox { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.keypill { font-family: var(--f-mono); font-size: 0.8rem; padding: 6px 10px; border-radius: 6px; background: var(--sunk); transition: background .3s; }
+.keypill.new { background: var(--spark-soft); color: var(--spark); }
+svg.spark { width: 100%; max-width: 460px; height: auto; display: block; }
+
+/* a11y */
+.runners { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.runner { border: 1px solid var(--line); border-radius: var(--r); padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+.runner .when { font: 600 0.72rem/1 var(--f-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--spark); }
+.impacts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.impact { border-radius: 8px; padding: 12px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; background: var(--surface); text-align: left; }
+.impact .verdict { font-size: 0.8rem; font-weight: 600; }
+.impact.block { border-color: var(--bad); background: var(--bad-soft); }
+.impact.block .verdict { color: var(--bad); }
+.impact.warnonly .verdict { color: var(--muted); }
+
+/* commands */
+.cmds { display: flex; flex-direction: column; gap: 8px; }
+.cmd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.cmd code { background: none; padding: 0; }
+.copy { font-size: 0.8rem; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--sunk); }
+
+/* status */
+.status { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.status ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.status h3 { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 28px 72px; }
+  .rail { position: static; flex-direction: row; flex-wrap: wrap; }
+  .rail .eyebrow { width: 100%; }
+  .stack, .split, .status, .compare { grid-template-columns: minmax(0, 1fr); }
+  .trip, .runners { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .impacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmd { grid-template-columns: minmax(0, 1fr) auto; }
+  .cmd .what { grid-column: 1 / -1; order: -1; }
+}
+@media (max-width: 480px) {
+  .trip, .runners { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="shell">
+  <nav class="rail" aria-label="Contents">
+    <span class="eyebrow">Contents</span>
+    <a href="#stack">The stack</a>
+    <a href="#setup">Setup</a>
+    <a href="#files">Where things live</a>
+    <a href="#trip">How a click works</a>
+    <a href="#components">The four components</a>
+    <a href="#docs">/components page</a>
+    <a href="#a11y">Accessibility checks</a>
+    <a href="#commands">Commands</a>
+    <a href="#status">What's done</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <span class="eyebrow">stack-prep · Phase 1</span>
+      <h1>How the practice dashboard works</h1>
+      <p class="lede">A mini energy dashboard built with Laravel, Livewire, Flux UI, Tailwind and Chart.js. This guide explains each piece in plain English and compares it to React. Click things as you go.</p>
+      <div class="meter">
+        <span class="chip"><span class="dot"></span>Laravel 13</span>
+        <span class="chip"><span class="dot"></span>Livewire 4</span>
+        <span class="chip"><span class="dot"></span>Flux 2 (free)</span>
+        <span class="chip"><span class="dot"></span>Tailwind 4</span>
+        <span class="chip"><span class="dot"></span>Chart.js 4.6</span>
+        <span class="chip"><span class="dot warn"></span>Accessibility check not run yet</span>
+      </div>
+    </header>
+
+    <!-- STACK -->
+    <section id="stack">
+      <span class="eyebrow">The stack</span>
+      <h2>What each piece does</h2>
+      <p>Pick a piece to see what it is, where it runs, and what it replaces from your React world.</p>
+      <div class="stack">
+        <div class="layers" role="group" aria-label="Stack pieces" id="layers"></div>
+        <div class="panel detail" id="layer-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup">
+      <span class="eyebrow">Setup</span>
+      <h2>What we ran, in order</h2>
+      <ol class="steps">
+        <li><div class="body">
+          <h3>Installed Laravel Herd</h3>
+          <p>The Herd desktop app installed PHP 8.5, Composer and the <code>laravel</code> command into <code>C:\Users\user\.config\herd\bin</code>. It also runs a web server in the background, all the time.</p>
+        </div></li>
+        <li><div class="body">
+          <h3>Created the app from the Livewire starter kit</h3>
+          <pre class="code"><span class="k">laravel</span> new stack-prep --livewire --database=sqlite --pest --npm --no-boost</pre>
+          <p>That gave us Laravel with Livewire, Flux and Tailwind already wired up, login and register pages, and a SQLite database in one file. It's like <code>create-next-app</code> with auth included.</p>
+        </div></li>
+        <li><div class="body">
+          <h3>Told Herd to serve the folder</h3>
+          <pre class="code"><span class="k">herd</span> link stack-prep   <span class="c"># now http://stack-prep.test works</span></pre>
+          <p>No <code>npm start</code>. Herd maps <code>stack-prep.test</code> to the folder and runs PHP for each request.</p>
+        </div></li>
+        <li><div class="body">
+          <h3>Added Chart.js</h3>
+          <pre class="code"><span class="k">npm</span> install chart.js</pre>
+          <p>Flux's own chart is a Pro component, so we use Chart.js directly.</p>
+        </div></li>
+        <li><div class="body">
+          <h3>Built the components, the dashboard and the docs page</h3>
+          <p>Four Blade components, a Livewire dashboard with fake estate data, and a Storybook-style page at <code>/components</code>.</p>
+        </div></li>
+        <li><div class="body">
+          <h3>Added accessibility checks</h3>
+          <p>Playwright and axe-core scan both pages. They run on every push in GitHub Actions and before every push on your machine.</p>
+        </div></li>
+      </ol>
+    </section>
+
+    <!-- FILES -->
+    <section id="files">
+      <span class="eyebrow">Where things live</span>
+      <h2>The files that matter</h2>
+      <p>Most of the starter kit you can ignore for now. These are the files we wrote or changed. Pick one.</p>
+      <div class="split">
+        <div class="panel tree" role="group" aria-label="Project files" id="tree"></div>
+        <div class="panel detail" id="file-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ROUND TRIP -->
+    <section id="trip">
+      <span class="eyebrow">How a click works</span>
+      <h2>You pick "North" in the Region dropdown. What happens?</h2>
+      <p>This is the biggest difference from React. The state lives on the server, and the browser only ever receives finished HTML. Step through it.</p>
+      <div class="trip" aria-hidden="true">
+        <div class="node" data-n="0"><span class="side">Browser</span><b>Dropdown</b><small>wire:model.live</small></div>
+        <div class="node" data-n="1"><span class="side">Network</span><b>Small request</b><small>POST /livewire/update</small></div>
+        <div class="node" data-n="2"><span class="side">Server · PHP</span><b>Dashboard class</b><small>$region = 'North'</small></div>
+        <div class="node" data-n="3"><span class="side">Browser</span><b>Morph</b><small>swap changed HTML</small></div>
+      </div>
+      <div class="panel demo">
+        <div class="controls">
+          <button class="btn" id="trip-prev">Back</button>
+          <button class="btn primary" id="trip-next">Next step</button>
+          <span class="progress" id="trip-progress"></span>
+        </div>
+        <div id="trip-text" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section id="components">
+      <span class="eyebrow">The four components</span>
+      <h2>Stat card, data table, chart card, filter bar</h2>
+      <p>Each lives in <code>resources/views/components/</code> and becomes a tag automatically: <code>stat-card.blade.php</code> is <code>&lt;x-stat-card&gt;</code>. The demos below are small JavaScript copies so you can play with the behaviour here. The real ones run at <a href="#docs">/components</a>.</p>
+      <div class="tabs" role="tablist" aria-label="Components">
+        <button class="tab" role="tab" id="t-stat" aria-controls="p-stat" aria-selected="true">Stat card</button>
+        <button class="tab" role="tab" id="t-table" aria-controls="p-table" aria-selected="false" tabindex="-1">Data table</button>
+        <button class="tab" role="tab" id="t-chart" aria-controls="p-chart" aria-selected="false" tabindex="-1">Chart card</button>
+        <button class="tab" role="tab" id="t-filter" aria-controls="p-filter" aria-selected="false" tabindex="-1">Filter bar</button>
+      </div>
+
+      <div role="tabpanel" id="p-stat" aria-labelledby="t-stat" class="demo">
+        <div class="row">
+          <div class="stat" id="stat-demo">
+            <span class="label">Gas</span>
+            <span class="value num">31,870 kWh</span>
+            <div class="row" style="gap:8px;align-items:center">
+              <span class="badge" id="stat-badge"></span>
+              <span class="muted" style="font-size:.85rem">vs last month</span>
+            </div>
+          </div>
+          <div class="demo" style="gap:12px">
+            <div class="field">
+              <label for="stat-change">change: <span id="stat-change-val" class="num"></span></label>
+              <input type="range" id="stat-change" min="-15" max="15" step="0.5" value="6.8">
+            </div>
+            <label class="check"><input type="checkbox" id="stat-upgood"> up-is-good (off for energy, cost, carbon)</label>
+            <p class="muted" id="stat-sr" style="font-size:.88rem"></p>
+          </div>
+        </div>
+        <div class="split">
+          <div><div class="code-label">Blade (what we wrote)</div><pre class="code" id="stat-code"></pre></div>
+          <div><div class="code-label">React (what you'd write)</div><pre class="code" id="stat-react"></pre></div>
+        </div>
+        <p>The colour comes from two things together: which way the number moved, and whether that direction is good. Less gas is good, so a fall shows green. Screen readers hear "Up" or "Down" as hidden text, so the meaning never relies on colour.</p>
+      </div>
+
+      <div role="tabpanel" id="p-table" aria-labelledby="t-table" class="demo" hidden>
+        <p>Click a header to sort, and click again to reverse. Watch the state box: that's what the Livewire component holds on the server.</p>
+        <div class="tablewrap">
+          <table id="sort-table">
+            <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sites, sortable</caption>
+            <thead><tr></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="split">
+          <div><div class="code-label">State on the server</div><div class="state" id="sort-state"></div></div>
+          <div><div class="code-label">The sort action (WithSorting trait)</div><pre class="code"><span class="k">public function</span> sort(<span class="k">string</span> $column): <span class="k">void</span>
+{
+    <span class="k">if</span> ($this->sortBy === $column) {
+        $this->sortDirection = $this->sortDirection === <span class="s">'asc'</span>
+            ? <span class="s">'desc'</span> : <span class="s">'asc'</span>;
+        <span class="k">return</span>;
+    }
+    $this->sortBy = $column;
+    $this->sortDirection = <span class="s">'asc'</span>;
+}</pre></div>
+        </div>
+        <p>The table is "controlled", like a React component that receives <code>sortBy</code> and <code>onSort</code> as props. The table only draws the arrows and calls <code>wire:click="sort('cost')"</code>. The sorting logic is in a trait, PHP's version of a custom hook (<code>useSort()</code>). The sorted header also gets <code>aria-sort</code>, which Flux doesn't add for you.</p>
+      </div>
+
+      <div role="tabpanel" id="p-chart" aria-labelledby="t-chart" class="demo" hidden>
+        <p>Chart.js runs in the browser, but Livewire replaces HTML from the server. So how does the chart know when the data changed? Through its <code>wire:key</code>.</p>
+        <div class="panel demo">
+          <svg class="spark" id="chart-svg" viewBox="0 0 460 150" role="img" aria-label="Electricity by month, sample line chart"></svg>
+          <div class="keybox">
+            <span class="muted" style="font-size:.85rem">wire:key =</span>
+            <span class="keypill" id="chart-key"></span>
+            <button class="btn" id="chart-change">Change the filter</button>
+          </div>
+          <p class="muted" id="chart-log" style="font-size:.88rem" aria-live="polite">The key is a hash of the chart's data.</p>
+        </div>
+        <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:65ch">
+          <li>PHP turns the data into a hash and puts it in <code>wire:key</code>.</li>
+          <li>New data means a new hash. Livewire sees a different key, throws the old element away and inserts a new one.</li>
+          <li>Alpine's <code>destroy()</code> removes the old chart, and <code>init()</code> draws the new one, like a <code>useEffect</code> with cleanup. It's the same trick as changing <code>key</code> in React to remount a component.</li>
+        </ol>
+        <div><div class="code-label">resources/js/app.js (shortened)</div><pre class="code">Alpine.data(<span class="s">'chartCard'</span>, (config) => ({
+    init()    { <span class="k">this</span>.chart = <span class="k">new</span> Chart(<span class="k">this</span>.$refs.canvas, ...) },  <span class="c">// mount</span>
+    destroy() { <span class="k">this</span>.chart?.destroy() },                         <span class="c">// unmount</span>
+}))</pre></div>
+        <p>Screen readers get a hidden table with the same numbers, and the canvas has <code>role="img"</code> with a label.</p>
+      </div>
+
+      <div role="tabpanel" id="p-filter" aria-labelledby="t-filter" class="demo" hidden>
+        <p>Change a filter. The state box mirrors the public properties on the dashboard's PHP class. The dropdown sends at once; the dates send when you leave the field.</p>
+        <div class="panel row">
+          <div class="field"><label for="f-region">Region</label>
+            <select id="f-region"><option value="">All regions</option><option>Midlands</option><option>North</option><option>Scotland</option><option>South</option></select>
+          </div>
+          <div class="field"><label for="f-from">From</label><input type="date" id="f-from" value="2026-06-01" min="2024-12-01" max="2026-11-30"></div>
+          <div class="field"><label for="f-to">To</label><input type="date" id="f-to" value="2026-11-30" min="2024-12-01" max="2026-11-30"></div>
+          <button class="btn" id="f-reset">Reset</button>
+        </div>
+        <div class="split">
+          <div><div class="code-label">Dashboard PHP class, right now</div><div class="state" id="f-state"></div></div>
+          <div><div class="code-label">What the filter bar renders</div><pre class="code">&lt;flux:select <span class="k">wire:model.live</span>=<span class="s">"region"</span> ...&gt;
+&lt;flux:input type=<span class="s">"date"</span> <span class="k">wire:model.live.blur</span>=<span class="s">"from"</span> /&gt;
+&lt;flux:input type=<span class="s">"date"</span> <span class="k">wire:model.live.blur</span>=<span class="s">"to"</span> /&gt;
+&lt;flux:button <span class="k">wire:click</span>=<span class="s">"resetFilters"</span>&gt;Reset&lt;/flux:button&gt;</pre></div>
+        </div>
+        <p><code>wire:model</code> is two-way binding: Livewire's <code>value</code> plus <code>onChange</code> in one attribute. Flux's date picker is Pro, so these are plain free <code>flux:input type="date"</code> fields. If From is after To, the dashboard shows a warning instead of crashing.</p>
+      </div>
+    </section>
+
+    <!-- DOCS PAGE -->
+    <section id="docs">
+      <span class="eyebrow">/components page</span>
+      <h2>Our small Storybook</h2>
+      <p>Storybook doesn't really support Blade, so there's a page at <code>http://stack-prep.test/components</code>. It shows each component with a description, a props table and its different states, with the code under each one. It's turned off in production.</p>
+      <div class="split">
+        <div class="panel demo">
+          <h3>One string, used twice</h3>
+          <p>Each example is a string of Blade code. The page prints the string in a code block, and also renders it with <code>Blade::render()</code> to make the live preview.</p>
+          <p>So the code you read is always the code that made the preview. They can't drift apart.</p>
+        </div>
+        <div><div class="code-label">Adding an example (in ⚡components.blade.php)</div><pre class="code">[<span class="s">'title'</span> => <span class="s">'Going down (good)'</span>, <span class="s">'code'</span> => &lt;&lt;&lt;<span class="s">'BLADE'</span>
+&lt;x-stat-card label=<span class="s">"Electricity"</span> value=<span class="s">"48,210 kWh"</span>
+    :change=<span class="s">"-4.2"</span> :up-is-good=<span class="s">"false"</span> /&gt;
+<span class="s">BLADE</span>],</pre></div>
+      </div>
+      <p class="muted"><code>&lt;&lt;&lt;'BLADE' … BLADE</code> is a PHP "nowdoc": a multi-line string where nothing inside is processed, like a template literal with no <code>${}</code>.</p>
+    </section>
+
+    <!-- A11Y -->
+    <section id="a11y">
+      <span class="eyebrow">Accessibility checks</span>
+      <h2>Same check, three places</h2>
+      <p>Playwright opens a real Chrome, logs in, and runs axe-core on <code>/components</code> and <code>/dashboard</code>. One test file, run in three places:</p>
+      <div class="runners">
+        <div class="runner"><span class="when">Whenever you like</span><h3>By hand</h3><p><code>npm run test:a11y</code>. One line per test, with time so far and time left. Tests your Herd site.</p></div>
+        <div class="runner"><span class="when">Before every git push</span><h3>Pre-push hook</h3><p><code>.githooks/pre-push</code>. Blocks the push if it fails. Switched on by <code>npm install</code>, like husky.</p></div>
+        <div class="runner"><span class="when">On every push to GitHub</span><h3>GitHub Actions</h3><p><code>accessibility.yml</code>. Builds the app, starts <code>php artisan serve</code>, runs the check, and uploads a report if it fails.</p></div>
+      </div>
+      <h3 style="margin-top:8px">What fails the check?</h3>
+      <p>axe rates every issue by impact. Pick one to see what happens.</p>
+      <div class="impacts" id="impacts"></div>
+      <p class="muted" id="impact-text" aria-live="polite"></p>
+      <p>Automated tools find roughly a third of accessibility problems. Still try the keyboard (Tab through the page), 200% zoom, and a screen reader (NVDA is free on Windows).</p>
+    </section>
+
+    <!-- COMMANDS -->
+    <section id="commands">
+      <span class="eyebrow">Commands</span>
+      <h2>The ones you'll use</h2>
+      <p>The site is always running through Herd, so there's no server to start. In Git Bash, type <code>php.bat</code> instead of <code>php</code>.</p>
+      <div class="cmds" id="cmds"></div>
+    </section>
+
+    <!-- STATUS -->
+    <section id="status">
+      <span class="eyebrow">What's done</span>
+      <h2>Where Phase 1 stands</h2>
+      <div class="status">
+        <div class="panel">
+          <h3><span class="dot"></span>Built and checked</h3>
+          <ul>
+            <li>App runs at stack-prep.test</li>
+            <li>Dashboard: sorting, region filter, date warning and reset, checked in PHP</li>
+            <li>/components page loads, with both charts</li>
+            <li>Pint (style) and PHPStan (types) pass</li>
+            <li>Notes in <code>docs/</code>, 5 commits on <code>development</code></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3><span class="dot warn"></span>Not checked yet</h3>
+          <ul>
+            <li>Accessibility check has never run, so we don't know yet if the pages pass</li>
+            <li>PHP tests from the starter kit not run since the dashboard route changed</li>
+            <li>GitHub Actions: no GitHub repo yet, so CI hasn't run</li>
+            <li>Only light mode is scanned</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/* ---------- Stack ---------- */
+const LAYERS = [
+  { name: 'Laravel Herd', where: 'machine', sub: 'local environment',
+    what: 'A Windows app that installs PHP and Composer, and serves every project folder as name.test. It is always running, so there is no dev server to start.',
+    react: 'nvm plus a dev server that never stops', php: 'herd link stack-prep' },
+  { name: 'PHP', where: 'server', sub: 'the language',
+    what: 'Runs on the server, once per request. It builds the HTML and sends it to the browser. Nothing in PHP is kept in memory between requests.',
+    react: 'Node', php: '$total = $rows->sum(\'cost\');' },
+  { name: 'Composer', where: 'machine', sub: 'package manager',
+    what: 'Installs PHP packages into vendor/ from composer.json. Laravel, Livewire and Flux all come from here.',
+    react: 'npm, package.json and node_modules/', php: 'composer require livewire/flux' },
+  { name: 'Laravel', where: 'server', sub: 'framework',
+    what: 'Routing, database, login, validation and the rest. routes/web.php maps URLs to pages.',
+    react: 'Next.js plus Prisma plus NextAuth, in one box', php: "Route::livewire('dashboard', 'pages::dashboard');" },
+  { name: 'Blade', where: 'server', sub: 'templates',
+    what: 'HTML with a little syntax on top. {{ $x }} prints a value (escaped, so it is safe). <x-stat-card> uses a component. Files end in .blade.php.',
+    react: 'JSX', php: '<x-stat-card :label="$name" />' },
+  { name: 'Livewire', where: 'server', sub: 'interactivity',
+    what: 'Makes Blade components interactive. State lives in a PHP class on the server. A click sends a small request, PHP renders again, and only the changed HTML is swapped in.',
+    react: 'React components, with state on the server instead of in the browser', php: 'public string $region = \'\';' },
+  { name: 'Alpine.js', where: 'browser', sub: 'small JS',
+    what: 'Tiny JavaScript for things that must happen in the browser: opening menus, or drawing a Chart.js chart. It comes with Livewire.',
+    react: 'useState and useEffect for small UI bits', php: 'x-data="chartCard(config)"' },
+  { name: 'Flux UI', where: 'server', sub: 'component library',
+    what: 'Ready-made Blade components: <flux:card>, <flux:table>, <flux:select>. We use only the free ones. Pro adds date pickers, charts, tabs and more.',
+    react: 'shadcn/ui', php: '<flux:badge color="green">+4%</flux:badge>' },
+  { name: 'Tailwind 4', where: 'browser', sub: 'styling',
+    what: 'The Tailwind you know. Settings now live in CSS (@theme in resources/css/app.css) instead of tailwind.config.js.',
+    react: 'the same', php: 'class="grid gap-4 xl:grid-cols-4"' },
+  { name: 'Vite', where: 'machine', sub: 'bundler',
+    what: 'Builds resources/css/app.css and resources/js/app.js into public/build. Run npm run dev for live reload.',
+    react: 'the same', php: 'npm run build' },
+  { name: 'Chart.js', where: 'browser', sub: 'charts',
+    what: 'Draws the line and bar charts on a <canvas>. Wrapped in an Alpine component so it can be created and destroyed cleanly.',
+    react: 'Chart.js with react-chartjs-2', php: "new Chart(canvas, { type: 'line', ... })" },
+];
+const whereLabel = { server: 'Server', browser: 'Browser', machine: 'Your PC' };
+function renderLayers(active = 5) {
+  $('#layers').innerHTML = LAYERS.map((l, i) =>
+    `<button class="layer" aria-pressed="${i === active}" data-i="${i}"><span><b>${esc(l.name)}</b><br><small>${esc(l.sub)}</small></span><span class="where ${l.where}">${whereLabel[l.where]}</span></button>`
+  ).join('');
+  const l = LAYERS[active];
+  $('#layer-detail').innerHTML = `
+    <span class="eyebrow">${whereLabel[l.where]}</span>
+    <h3 style="font-size:1.5rem">${esc(l.name)}</h3>
+    <p>${esc(l.what)}</p>
+    <div class="compare"><div><b>React world</b>${esc(l.react)}</div><div><b>Looks like</b><code>${esc(l.php)}</code></div></div>`;
+}
+$('#layers').addEventListener('click', (e) => {
+  const b = e.target.closest('.layer'); if (!b) return;
+  renderLayers(+b.dataset.i); $(`.layer[data-i="${b.dataset.i}"]`).focus();
+});
+renderLayers();
+
+/* ---------- Files ---------- */
+const FILES = [
+  { path: 'routes/web.php', ind: 0, note: 'URL map',
+    text: 'Which URL shows which page. /dashboard needs a login. /components is public, but switched off in production.',
+    react: 'your router, or the app/ folder in Next.js' },
+  { path: 'resources/views/', ind: 0, folder: true },
+  { path: 'components/stat-card.blade.php', ind: 1, note: 'new', text: 'The stat card. Label, value and a coloured change badge.', react: 'components/StatCard.tsx' },
+  { path: 'components/data-table.blade.php', ind: 1, note: 'new', text: 'Table built from column definitions. Shows sort state; the parent does the sorting.', react: 'components/DataTable.tsx with TanStack-style column defs' },
+  { path: 'components/chart-card.blade.php', ind: 1, note: 'new', text: 'Card with a Chart.js chart, plus a hidden table for screen readers.', react: 'components/ChartCard.tsx' },
+  { path: 'components/filter-bar.blade.php', ind: 1, note: 'new', text: 'Region dropdown, From and To dates, and a Reset button, bound to the parent with wire:model.', react: 'components/FilterBar.tsx (controlled inputs)' },
+  { path: 'pages/⚡dashboard.blade.php', ind: 1, note: 'new', text: 'The dashboard. A Livewire component: the PHP class (state, computed totals) and its template in one file. The ⚡ just marks it as Livewire.', react: 'pages/dashboard.tsx with its hooks' },
+  { path: 'pages/⚡components.blade.php', ind: 1, note: 'new', text: 'The /components docs page. Each example is a code string that is shown and rendered.', react: 'your Storybook stories' },
+  { path: 'layouts/docs.blade.php', ind: 1, note: 'new', text: 'A bare page layout for the docs page, with no login and no sidebar.', react: 'a layout component' },
+  { path: 'app/', ind: 0, folder: true },
+  { path: 'Support/EstateData.php', ind: 1, note: 'new', text: 'Fake data: 8 sites, 24 months of electricity, gas, cost and carbon. Seeded, so it is the same every time. Swap for real database queries later.', react: 'a mock API or fixtures file' },
+  { path: 'Concerns/WithSorting.php', ind: 1, note: 'new', text: 'A trait that adds $sortBy, $sortDirection and sort() to any Livewire component.', react: 'a custom hook: useSort()' },
+  { path: 'resources/js/app.js', ind: 0, note: 'changed', text: 'Registers the chartCard Alpine component that creates and destroys Chart.js charts.', react: 'a useEffect that mounts a chart' },
+  { path: 'e2e/', ind: 0, note: 'new', text: 'Playwright tests: log in once (auth.setup.ts), then scan each page with axe (accessibility.spec.ts). Plus a reporter that prints time so far and time left.', react: 'the same, Playwright is framework-agnostic' },
+  { path: '.githooks/pre-push', ind: 0, note: 'new', text: 'Runs the accessibility check before every push.', react: 'a husky pre-push hook' },
+  { path: '.github/workflows/accessibility.yml', ind: 0, note: 'new', text: 'GitHub Actions job: runs the accessibility check on every push.', react: 'the same' },
+  { path: 'docs/', ind: 0, note: 'new', text: 'Written notes for each step, with React comparisons. Start at docs/README.md.', react: 'a docs folder' },
+  { path: '.env', ind: 0, note: 'local only', text: 'Settings and secrets for your machine: app URL, database, app key. Not committed.', react: '.env.local' },
+];
+let fileActive = 6;
+function renderFiles() {
+  $('#tree').innerHTML = FILES.map((f, i) => f.folder
+    ? `<div class="ind${f.ind}" style="padding:5px 8px;color:var(--muted)">${esc(f.path)}</div>`
+    : `<button class="ind${f.ind}" aria-pressed="${i === fileActive}" data-i="${i}"><span>${esc(f.path)}</span>${f.note ? `<span class="tag">${esc(f.note)}</span>` : ''}</button>`
+  ).join('');
+  const f = FILES[fileActive];
+  $('#file-detail').innerHTML = `<code style="font-size:.9rem;word-break:break-all">${esc(f.path)}</code><p>${esc(f.text)}</p><div class="compare" style="grid-template-columns:1fr"><div><b>React world</b>${esc(f.react)}</div></div>`;
+}
+$('#tree').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  fileActive = +b.dataset.i; renderFiles(); $(`#tree button[data-i="${fileActive}"]`).focus();
+});
+renderFiles();
+
+/* ---------- Round trip ---------- */
+const TRIP = [
+  { lit: [0], title: 'You pick "North".',
+    text: 'The dropdown has wire:model.live="region". Livewire\'s JavaScript notices the change straight away.',
+    react: 'React: onChange calls setRegion("North") in the browser.' },
+  { lit: [0, 1], title: 'Livewire sends a small request.',
+    text: 'It posts the component\'s current state, plus "region is now North", to /livewire/update. You wrote no API route and no fetch.',
+    react: 'React: you would fetch("/api/sites?region=North") yourself.' },
+  { lit: [1, 2], title: 'PHP sets the property and runs the component.',
+    text: '$this->region = \'North\'. The #[Computed] methods (readings, stats, sites, months) recalculate with the new region.',
+    react: 'React: useMemo hooks re-run because region changed.' },
+  { lit: [2], title: 'Blade renders the new HTML.',
+    text: 'The template runs again: new stat cards, new table rows, and a new chart key, because the data changed.',
+    react: 'React: the component re-renders and returns new JSX.' },
+  { lit: [2, 3], title: 'The HTML goes back to the browser.',
+    text: 'Only HTML comes back. The raw data never leaves the server.',
+    react: 'React: the browser received JSON and turned it into UI itself.' },
+  { lit: [3], title: 'Livewire morphs the page.',
+    text: 'It compares old and new HTML and changes only what is different. The chart has a new wire:key, so it is replaced and Alpine draws a fresh chart.',
+    react: 'React: reconciliation updates the DOM, and a changed key remounts the chart.' },
+];
+let tripStep = 0;
+function renderTrip() {
+  const s = TRIP[tripStep];
+  document.querySelectorAll('.node').forEach((n) => n.classList.toggle('lit', s.lit.includes(+n.dataset.n)));
+  $('#trip-text').innerHTML = `<h3 style="margin-bottom:6px">${esc(s.title)}</h3><p>${esc(s.text)}</p><p class="muted" style="margin-top:8px">${esc(s.react)}</p>`;
+  $('#trip-progress').textContent = `Step ${tripStep + 1} of ${TRIP.length}`;
+  $('#trip-prev').disabled = tripStep === 0;
+  $('#trip-next').textContent = tripStep === TRIP.length - 1 ? 'Start again' : 'Next step';
+}
+$('#trip-next').onclick = () => { tripStep = (tripStep + 1) % TRIP.length; renderTrip(); };
+$('#trip-prev').onclick = () => { tripStep = Math.max(0, tripStep - 1); renderTrip(); };
+renderTrip();
+
+/* ---------- Tabs ---------- */
+const tabs = [...document.querySelectorAll('.tab')];
+function selectTab(t) {
+  tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') selectTab(tabs[(i + 1) % tabs.length]);
+    if (e.key === 'ArrowLeft') selectTab(tabs[(i - 1 + tabs.length) % tabs.length]);
+  });
+});
+
+/* ---------- Stat card demo ---------- */
+function renderStat() {
+  const change = parseFloat($('#stat-change').value);
+  const upGood = $('#stat-upgood').checked;
+  const dir = change === 0 ? 'flat' : change > 0 ? 'up' : 'down';
+  const good = dir === 'flat' ? null : (dir === 'up') === upGood;
+  const color = good === null ? 'zinc' : good ? 'green' : 'red';
+  const arrow = { up: '↗', down: '↘', flat: '–' }[dir];
+  const word = { up: 'Up', down: 'Down', flat: 'No change' }[dir];
+  const pct = dir === 'flat' ? '0.0%' : (dir === 'up' ? '+' : '−') + Math.abs(change).toFixed(1) + '%';
+  const b = $('#stat-badge'); b.className = 'badge ' + color; b.innerHTML = `<span aria-hidden="true">${arrow}</span> ${pct}`;
+  $('#stat-change-val').textContent = change.toFixed(1);
+  $('#stat-sr').textContent = `Screen reader hears: "Gas, 31,870 kWh, ${word} ${pct}, vs last month". Badge colour: ${color}.`;
+  $('#stat-code').innerHTML = `&lt;x-stat-card label=<span class="s">"Gas"</span> value=<span class="s">"31,870 kWh"</span>
+    :change=<span class="s">"${change}"</span> period=<span class="s">"vs last month"</span>
+    :up-is-good=<span class="s">"${upGood}"</span> /&gt;
+
+<span class="c">{{-- the colon means "this is PHP, not a string" --}}</span>`;
+  $('#stat-react').innerHTML = `&lt;StatCard label=<span class="s">"Gas"</span> value=<span class="s">"31,870 kWh"</span>
+    change={<span class="s">${change}</span>} period=<span class="s">"vs last month"</span>
+    upIsGood={<span class="s">${upGood}</span>} /&gt;
+
+<span class="c">// :change="6.8" in Blade  ==  change={6.8} in JSX</span>`;
+}
+$('#stat-change').addEventListener('input', renderStat);
+$('#stat-upgood').addEventListener('change', renderStat);
+renderStat();
+
+/* ---------- Sort table demo ---------- */
+const SITES = [
+  { site: 'Leeds Head Office', region: 'North', electricity: 30412, cost: 12309, status: 'Validated' },
+  { site: 'Birmingham Central', region: 'Midlands', electricity: 27104, cost: 15753, status: 'Estimated' },
+  { site: 'Glasgow Yard', region: 'Scotland', electricity: 23890, cost: 14745, status: 'Validated' },
+  { site: 'Derby Works', region: 'Midlands', electricity: 20211, cost: 8692, status: 'Missing' },
+  { site: 'Bristol Quay', region: 'South', electricity: 16877, cost: 8678, status: 'Validated' },
+  { site: 'Brighton House', region: 'South', electricity: 10104, cost: 5321, status: 'Validated' },
+];
+const COLS = [
+  { key: 'site', label: 'Site' }, { key: 'region', label: 'Region' },
+  { key: 'electricity', label: 'Electricity', num: true, fmt: (v) => v.toLocaleString('en-GB') + ' kWh' },
+  { key: 'cost', label: 'Cost', num: true, fmt: (v) => '£' + v.toLocaleString('en-GB') },
+  { key: 'status', label: 'Data', badge: { Validated: 'green', Estimated: 'amber', Missing: 'red' }, noSort: true },
+];
+let sortBy = 'cost', sortDir = 'desc';
+function renderTable() {
+  const rows = [...SITES].sort((a, b) => {
+    const x = a[sortBy], y = b[sortBy];
+    const r = typeof x === 'number' ? x - y : String(x).localeCompare(String(y));
+    return sortDir === 'asc' ? r : -r;
+  });
+  $('#sort-table thead tr').innerHTML = COLS.map((c) => {
+    if (c.noSort) return `<th>${c.label}</th>`;
+    const on = c.key === sortBy;
+    const aria = on ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
+    return `<th class="${c.num ? 'n' : ''}" aria-sort="${aria}"><button data-k="${c.key}">${c.label}<span class="arrow" aria-hidden="true">${on ? (sortDir === 'asc' ? '▲' : '▼') : ''}</span></button></th>`;
+  }).join('');
+  $('#sort-table tbody').innerHTML = rows.map((r) => '<tr>' + COLS.map((c) =>
+    c.badge ? `<td><span class="badge ${c.badge[r[c.key]]}">${r[c.key]}</span></td>`
+            : `<td class="${c.num ? 'n' : ''}">${c.fmt ? c.fmt(r[c.key]) : esc(r[c.key])}</td>`).join('') + '</tr>').join('');
+  const st = $('#sort-state');
+  st.textContent = `public ?string $sortBy = '${sortBy}';\npublic string  $sortDirection = '${sortDir}';`;
+  st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash');
+}
+$('#sort-table').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  const k = b.dataset.k;
+  if (sortBy === k) sortDir = sortDir === 'asc' ? 'desc' : 'asc'; else { sortBy = k; sortDir = 'asc'; }
+  renderTable(); $(`#sort-table button[data-k="${k}"]`).focus();
+});
+renderTable();
+
+/* ---------- Chart key demo ---------- */
+const SERIES = [
+  { name: 'All regions', data: [21, 24, 29, 33, 31, 26] },
+  { name: 'North', data: [8, 9, 11, 13, 12, 10] },
+  { name: 'Midlands', data: [6, 7, 9, 10, 9, 8] },
+  { name: 'Scotland', data: [3, 4, 5, 6, 6, 5] },
+];
+const MONTHS = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+let seriesI = 0;
+const hash = (s) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h.toString(16).padStart(8, '0'); };
+function renderChart(changed) {
+  const s = SERIES[seriesI], W = 460, H = 150, L = 40, R = 12, T = 12, B = 26;
+  const max = 35, x = (i) => L + i * (W - L - R) / (MONTHS.length - 1), y = (v) => T + (1 - v / max) * (H - T - B);
+  const pts = s.data.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const grid = [0, 10, 20, 30].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${v}k</text>`).join('');
+  const labels = MONTHS.map((m, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${m}</text>`).join('');
+  $('#chart-svg').innerHTML = `${grid}${labels}<polygon points="${x(0)},${y(0)} ${pts} ${x(5)},${y(0)}" fill="var(--accent-soft)"/><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>` +
+    s.data.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === 5 ? 4.5 : 3}" fill="${i === 5 ? 'var(--spark)' : 'var(--accent)'}"/>`).join('');
+  $('#chart-svg').setAttribute('aria-label', `Electricity by month, ${s.name}, in thousands of kWh: ` + s.data.map((v, i) => `${MONTHS[i]} ${v}`).join(', '));
+  const key = 'chart-' + hash(s.name + s.data.join(','));
+  const pill = $('#chart-key'); pill.textContent = key;
+  if (changed) {
+    pill.classList.add('new'); setTimeout(() => pill.classList.remove('new'), 900);
+    $('#chart-log').textContent = `Filter is now "${s.name}". New data, new key ${key}. Livewire replaced the element: destroy() ran on the old chart, init() drew this one.`;
+  }
+}
+$('#chart-change').onclick = () => { seriesI = (seriesI + 1) % SERIES.length; renderChart(true); };
+renderChart(false);
+
+/* ---------- Filter demo ---------- */
+const DEF = { region: '', from: '2026-06-01', to: '2026-11-30' };
+const fstate = { ...DEF };
+function renderFilter(flash) {
+  const bad = fstate.from && fstate.to && fstate.from > fstate.to;
+  const st = $('#f-state');
+  st.textContent = `public string $region = '${fstate.region}';\npublic string $from   = '${fstate.from}';\npublic string $to     = '${fstate.to}';\n\n// ${bad ? 'From is after To: the page shows "Check the dates"' : 'range OK: stats, chart and table recalculate'}`;
+  if (flash) { st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash'); }
+}
+$('#f-region').addEventListener('change', (e) => { fstate.region = e.target.value; renderFilter(true); });
+['from', 'to'].forEach((k) => $('#f-' + k).addEventListener('blur', (e) => { if (fstate[k] !== e.target.value) { fstate[k] = e.target.value; renderFilter(true); } }));
+$('#f-reset').onclick = () => { Object.assign(fstate, DEF); $('#f-region').value = ''; $('#f-from').value = DEF.from; $('#f-to').value = DEF.to; renderFilter(true); };
+renderFilter(false);
+
+/* ---------- Impacts ---------- */
+const IMPACTS = [
+  { k: 'critical', block: true, ex: 'A button with no name at all, so a screen reader just says "button".' },
+  { k: 'serious', block: true, ex: 'Grey text on white with too little contrast to read.' },
+  { k: 'moderate', block: false, ex: 'Two landmarks with the same label, like two "Filters" regions.' },
+  { k: 'minor', block: false, ex: 'A small best-practice slip that rarely stops anyone.' },
+];
+let impactI = 1;
+function renderImpacts() {
+  $('#impacts').innerHTML = IMPACTS.map((m, i) => `<button class="impact ${m.block ? 'block' : 'warnonly'}" aria-pressed="${i === impactI}" data-i="${i}" style="${i === impactI ? 'outline:2px solid var(--ink);outline-offset:1px' : ''}"><b style="text-transform:capitalize">${m.k}</b><span class="verdict">${m.block ? 'Fails the check' : 'Printed as a warning'}</span></button>`).join('');
+  const m = IMPACTS[impactI];
+  $('#impact-text').textContent = `Example ${m.k} issue: ${m.ex} ${m.block ? 'The test fails, the push is blocked, and CI goes red.' : 'The test still passes, but the issue is listed so you can fix it later.'}`;
+}
+$('#impacts').addEventListener('click', (e) => { const b = e.target.closest('.impact'); if (!b) return; impactI = +b.dataset.i; renderImpacts(); $(`.impact[data-i="${impactI}"]`).focus(); });
+renderImpacts();
+
+/* ---------- Commands ---------- */
+const CMDS = [
+  ['Open the site', 'http://stack-prep.test', 'nothing to start, Herd is always on'],
+  ['Live reload while editing CSS/JS', 'npm run dev', 'same as React'],
+  ['Build CSS/JS once', 'npm run build', 'same as React'],
+  ['Run the accessibility check', 'npm run test:a11y', 'about 30-60s'],
+  ['Open the last test report', 'npx playwright show-report', ''],
+  ['Run the PHP tests', 'php artisan test', 'npm test'],
+  ['List every URL', 'php artisan route:list', ''],
+  ['Reset the database', 'php artisan migrate:fresh', 'deletes all data'],
+  ['Push without the hook (emergency)', 'git push --no-verify', ''],
+];
+$('#cmds').innerHTML = CMDS.map(([what, cmd, note], i) =>
+  `<div class="cmd"><span class="what">${esc(what)}${note ? ` <span class="muted" style="font-size:.82rem">· ${esc(note)}</span>` : ''}</span><code>${esc(cmd)}</code><button class="copy" data-i="${i}">Copy</button></div>`).join('');
+$('#cmds').addEventListener('click', async (e) => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  try { await navigator.clipboard.writeText(CMDS[b.dataset.i][1]); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => (b.textContent = 'Copy'), 1500);
+});
+
+/* ---------- Contents highlight ---------- */
+const links = [...document.querySelectorAll('.rail a')];
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); });
+}, { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('main section').forEach((s) => obs.observe(s));
+</script>
+
+</body></html>
