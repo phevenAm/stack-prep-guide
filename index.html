@@ -935,7 +935,7 @@ $('#cmds').addEventListener('click', async (e) => {
       steps: [
         { text: 'Press the button in the preview to see it work.', ok: () => true },
         { text: 'Add a second piece of state. Put <code>clicks: 0</code> inside <code>x-data</code>.', ok: (f) => /x-data="[^"]*clicks\s*:/.test(f['details.html']) },
-        { text: 'Count each press. Add <code>clicks++</code> to the button\'s <code>@click</code>.', ok: (f) => /@click="[^"]*clicks\s*(\+\+|\+=)/.test(f['details.html']) },
+        { text: 'Count each press. Add <code>clicks++</code> to the button\'s <code>@click</code>.', ok: (f) => /@click="[^"]*(clicks\s*(\+\+|\+=)|\+\+\s*clicks|clicks\s*=\s*clicks\s*\+|clicks\s*=\s*\d+\s*\+\s*clicks)/.test(f['details.html']) },
         { text: 'Show the number with <code>&lt;span x-text="clicks"&gt;&lt;/span&gt;</code>.', ok: (f) => /x-text="[^"]*clicks/.test(f['details.html']) },
       ],
     },
