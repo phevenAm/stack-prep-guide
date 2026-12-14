@@ -277,12 +277,31 @@ svg.spark { width: 100%; max-width: 460px; height: auto; display: block; }
 .sb-edit div.CodeMirror span.CodeMirror-matchingbracket { color: #fff; background: #3b5068; outline: 1px solid #7dd3fc; }
 .sb-edit div.CodeMirror span.CodeMirror-nonmatchingbracket { color: #fca5a5; }
 @media (max-width: 600px) { #sb-code, .sb-edit .CodeMirror { font-size: 16px; } }
+
+/* gotchas */
+.gt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gt-card { display: flex; flex-direction: column; gap: 10px; padding: 18px; min-width: 0; }
+.gt-card h4 { margin: 0; font: 500 1.08rem/1.25 var(--f-display); }
+.gt-card p { max-width: none; overflow-wrap: anywhere; }
+.gt-card p.own { white-space: pre-wrap; }
+.gt-card pre.code { font-size: 0.8rem; padding: 12px 14px; }
+.gt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.gt-tag { font: 600 0.68rem/1 var(--f-body); letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 8px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); }
+.gt-tag.own { background: var(--spark-soft); color: var(--spark); }
+.gt-form { display: flex; flex-direction: column; gap: 14px; }
+.gt-form input[type="text"], .gt-form textarea { font: inherit; width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.gt-form textarea.mono { font: 400 0.88rem/1.5 var(--f-mono); }
+.gt-form .err { color: var(--bad); font-size: 0.88rem; }
+.gt-layers td, .gt-layers th { white-space: normal; vertical-align: top; }
+.gt-empty { color: var(--muted); }
+@media (max-width: 900px) { .gt-list { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <div class="shell">
   <nav class="rail" aria-label="Contents">
     <span class="eyebrow">Contents</span>
     <a href="#try">Try it</a>
+    <a href="#gotchas">Gotchas</a>
     <a href="#stack">The stack</a>
     <a href="#setup">Setup</a>
     <a href="#files">Where things live</a>
@@ -345,6 +364,40 @@ svg.spark { width: 100%; max-width: 460px; height: auto; display: block; }
         <h3>After mission 5: one real change</h3>
         <p>Open the practice project and open <code>resources/views/components/stat-card.blade.php</code>. Change one Tailwind class on the value, save, and reload <code>http://stack-prep.test/components</code>. That's your first real edit in the stack.</p>
       </div>
+    </section>
+
+    <!-- GOTCHAS -->
+    <section id="gotchas">
+      <span class="eyebrow">Gotchas</span>
+      <h2>Things that look the same but aren't</h2>
+      <p>Three tools share one file here: PHP, Blade and Alpine. They reuse the same symbols for different jobs. This page collects the traps. Add your own as you hit them.</p>
+      <div class="tablewrap gt-layers">
+        <table>
+          <caption class="visually-hidden">The three layers and where each one runs</caption>
+          <thead><tr><th>Layer</th><th>Runs</th><th>What it's for</th><th>Looks like</th></tr></thead>
+          <tbody>
+            <tr><td><b>PHP</b></td><td>On the server</td><td>Logic and data. No HTML.</td><td><code>$this->count++;</code></td></tr>
+            <tr><td><b>Blade</b></td><td>On the server</td><td>Turns PHP values into HTML.</td><td><code>{{ $count }}</code></td></tr>
+            <tr><td><b>Livewire</b></td><td>Browser to server and back</td><td>Sends clicks to your PHP class.</td><td><code>wire:click="increment"</code></td></tr>
+            <tr><td><b>Alpine</b></td><td>In the browser</td><td>Small instant things. No server trip.</td><td><code>x-data</code>, <code>@click</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>You write Alpine inside your Blade files. Blade ignores it and sends it to the browser as plain HTML attributes. Alpine wakes up when the page arrives.</p>
+
+      <h3>Your notes</h3>
+      <form class="panel gt-form" id="gt-form" novalidate>
+        <div class="field"><label for="gt-title">The gotcha, in one line</label><input type="text" id="gt-title" maxlength="140" autocomplete="off"><span class="err" id="gt-err" hidden>Write the one-line title first.</span></div>
+        <div class="field"><label for="gt-body">What's going on (optional)</label><textarea id="gt-body" rows="3"></textarea></div>
+        <div class="field"><label for="gt-code">Code example (optional)</label><textarea id="gt-code" class="mono" rows="3" spellcheck="false" autocapitalize="off"></textarea></div>
+        <div class="controls"><button class="btn primary" type="submit">Add note</button><span class="muted" id="gt-msg" aria-live="polite"></span></div>
+      </form>
+      <div class="gt-list" id="gt-mine"></div>
+      <div class="controls"><button class="btn" id="gt-copy">Copy my notes</button><span class="muted" id="gt-copymsg" aria-live="polite"></span></div>
+      <p class="sb-note" id="gt-where">Your notes are saved in this browser, on this copy of the guide. They stay after you close the tab. A different browser, device or copy of the guide has its own list.</p>
+
+      <h3>Built in</h3>
+      <div class="gt-list" id="gt-built"></div>
     </section>
 
     <!-- STACK -->
@@ -1506,6 +1559,94 @@ $('#cmds').addEventListener('click', async (e) => {
   applyView();
 
   open(mi);
+})();
+
+/* ---------- Gotchas ---------- */
+(() => {
+  const BUILT = [
+    { tag: 'Symbols', title: '$ means two unrelated things',
+      body: 'In PHP, every variable starts with <code>$</code>. It is just how PHP spells a variable. In Alpine, <code>$</code> marks a built-in helper such as <code>$store</code> or <code>$refs</code>.',
+      code: String.raw`public string $region = '';       // PHP: a variable called region
+@click="$store.panel.toggle()"    // Alpine: a built-in helper` },
+    { tag: 'Symbols', title: ': means two things, depending on the tag',
+      body: 'On a component tag (<code>&lt;x-…&gt;</code> or <code>&lt;flux:…&gt;</code>) a colon passes a PHP value in as a prop, on the server. On a plain HTML tag it is Alpine, short for <code>x-bind</code>, in the browser.',
+      code: String.raw`<x-stat-card :value="$total" />     {{-- Blade prop. PHP. --}}
+<div :class="open ? 'on' : ''">     {{-- Alpine. JavaScript. --}}` },
+    { tag: 'Blade or Alpine', title: '{{ }} is filled in on the server. x-text is filled in in the browser.',
+      body: 'Use <code>{{ }}</code> for values PHP knows. Use <code>x-text</code> for values that only exist in the browser, like an Alpine counter.',
+      code: String.raw`<p>{{ $count }}</p>              {{-- PHP value, already in the HTML --}}
+<p x-text="clicks"></p>          {{-- Alpine value, filled in on arrival --}}` },
+    { tag: 'Livewire or Alpine', title: 'wire:click goes to the server. @click stays in the browser.',
+      body: '<code>wire:click</code> runs a method on your PHP class, so it costs a request. <code>@click</code> runs JavaScript at once and the server never hears about it.',
+      code: String.raw`<button wire:click="save">Save</button>       {{-- PHP method --}}
+<button @click="open = !open">Menu</button>    {{-- JavaScript --}}` },
+    { tag: 'Alpine', title: 'Alpine.data makes a copy each time. Alpine.store is one shared copy.',
+      body: '<code>Alpine.data</code> takes a function, so every element that uses it gets its own state, like using a React component twice. <code>Alpine.store</code> takes one object that the whole page shares, like a Redux store. Use a store for dark mode or an open sidebar.',
+      code: String.raw`Alpine.data('toggler', () => ({ open: false }))   // a copy per element
+Alpine.store('sidebar', { open: false })          // one for the page` },
+    { tag: 'Alpine', title: 'Inside an x-data function, write this.open. In the HTML, write open.',
+      body: 'In the HTML, Alpine looks names up for you. Inside a function it is plain JavaScript, so you need <code>this</code> to reach the state on the same object.',
+      code: String.raw`<div x-data="{ open: false, toggle() { this.open = !this.open } }">
+  <button @click="toggle()">Menu</button>
+  <p x-show="open">Hello</p>
+</div>` },
+    { tag: 'Alpine', title: 'x-show hides. x-if removes.',
+      body: '<code>x-show</code> keeps the element in the page and hides it with CSS. <code>x-if</code> takes it out of the page, and it must sit on a <code>&lt;template&gt;</code> tag.',
+      code: String.raw`<p x-show="open">Still in the page</p>
+<template x-if="open"><p>Only exists when open</p></template>` },
+    { tag: 'JavaScript', title: 'clicks = clicks++ never goes up',
+      body: '<code>clicks++</code> adds one but hands back the old value. You then save the old value over the new one. Write <code>clicks++</code> by itself, or <code>clicks = clicks + 1</code>.',
+      code: '' },
+    { tag: 'PHP', title: 'PHP spelling: use, -> and ::',
+      body: '<code>use</code> at the top of a file is an import. <code>use</code> inside a class pulls in a trait, which is shared logic like a custom hook. <code>-></code> is the dot. <code>::</code> calls a function on the class itself.',
+      code: String.raw`use App\Support\EstateData;    // import { EstateData } from '...'
+$this->region                  // this.region
+EstateData::sites()            // EstateData.sites()` },
+    { tag: 'Files', title: '.blade.php is a template. .php is logic.',
+      body: 'A <code>.blade.php</code> file is HTML with Blade in it, and it lives in <code>resources/views</code>. A plain <code>.php</code> file is a class with no HTML, and it lives in <code>app/</code>. A Livewire page can hold both: the class on top, the template below.',
+      code: '' },
+  ];
+  const KEY = 'guide-gotchas-v1';
+  let mine = [], storageOk = true, lastDeleted = null;
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s)) mine = s; } catch (e) { storageOk = false; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; } catch (e) { return false; } };
+
+  const card = (g, own) => `<article class="panel gt-card"><div class="gt-top"><span class="gt-tag${own ? ' own' : ''}">${own ? 'My note' : esc(g.tag)}</span>${own ? `<button class="copy" data-del="${esc(String(g.id))}">Delete</button>` : ''}</div><h4>${esc(g.title)}</h4>${own ? (g.body ? `<p class="own">${esc(g.body)}</p>` : '') : `<p>${g.body}</p>`}${g.code ? `<pre class="code">${esc(g.code)}</pre>` : ''}</article>`;
+  $('#gt-built').innerHTML = BUILT.map((g) => card(g, false)).join('');
+  function renderMine() {
+    $('#gt-mine').innerHTML = mine.length ? mine.map((g) => card(g, true)).join('') : '<p class="gt-empty">No notes yet. Add the first one above.</p>';
+    $('#gt-copy').disabled = !mine.length;
+  }
+  renderMine();
+  if (!storageOk) $('#gt-where').textContent = 'This browser is blocking saved data here, so notes will be lost when you close the page. Use Copy my notes to keep them.';
+
+  $('#gt-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = $('#gt-title').value.trim();
+    if (!title) { $('#gt-err').hidden = false; $('#gt-title').focus(); return; }
+    mine.unshift({ id: Date.now(), title, body: $('#gt-body').value.trim(), code: $('#gt-code').value.replace(/\s+$/, '') });
+    const ok = save();
+    $('#gt-form').reset(); renderMine();
+    $('#gt-msg').textContent = ok ? 'Saved.' : 'Added, but this browser would not save it. Copy your notes to keep them.';
+  });
+  $('#gt-title').addEventListener('input', () => { $('#gt-err').hidden = true; });
+  $('#gt-mine').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    const i = mine.findIndex((g) => String(g.id) === b.dataset.del); if (i < 0) return;
+    lastDeleted = { note: mine[i], at: i }; mine.splice(i, 1); save(); renderMine();
+    $('#gt-msg').innerHTML = 'Deleted. <button class="copy" id="gt-undo">Undo</button>';
+    $('#gt-undo').focus();
+  });
+  $('#gt-msg').addEventListener('click', (e) => {
+    if (e.target.id !== 'gt-undo' || !lastDeleted) return;
+    mine.splice(lastDeleted.at, 0, lastDeleted.note); lastDeleted = null; save(); renderMine();
+    $('#gt-msg').textContent = 'Put back.';
+  });
+  $('#gt-copy').addEventListener('click', async () => {
+    const text = mine.map((g) => '## ' + g.title + (g.body ? '\n' + g.body : '') + (g.code ? '\n```\n' + g.code + '\n```' : '')).join('\n\n');
+    try { await navigator.clipboard.writeText(text); $('#gt-copymsg').textContent = 'Copied. Paste them anywhere.'; }
+    catch (err) { $('#gt-copymsg').textContent = 'Could not copy here. Select the notes and copy them by hand.'; }
+  });
 })();
 
 /* ---------- Contents highlight ---------- */
