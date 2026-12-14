@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>stack-prep Field Guide</title>
+<meta name="claude:search" content="A field guide to a practice dashboard built with Laravel, Livewire, Flux UI, Tailwind and Chart.js, written for React developers. It has five short coding missions with a live code editor and preview, plus clickable explainers of the stack, files, components and accessibility checks. Also a tutorial, cheat sheet or code sandbox.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -204,11 +205,52 @@ svg.spark { width: 100%; max-width: 460px; height: auto; display: block; }
   .trip, .runners { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* try-it sandbox */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cta { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 11px 18px; border-radius: 8px; background: var(--spark); color: var(--surface); font-weight: 600; text-decoration: none; }
+.cta:hover { filter: brightness(1.08); }
+.sb-progress { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; color: var(--muted); }
+.sb-bar { flex: 1; max-width: 260px; height: 8px; border-radius: 99px; background: var(--sunk); overflow: hidden; }
+.sb-bar div { height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.missions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mpill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.9rem; font-weight: 500; }
+.mpill .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--sunk); font-size: 0.78rem; font-weight: 700; }
+.mpill[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.mpill.done .n { background: var(--good); color: var(--surface); }
+.sb { display: flex; flex-direction: column; gap: 20px; }
+.sb-brief { display: flex; flex-direction: column; gap: 10px; }
+.sb-brief .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sb-tag { font: 600 0.7rem/1 var(--f-body); letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 8px; border-radius: 5px; background: var(--good-soft); color: var(--good); }
+.sb-tag.sim { background: var(--warn-soft); color: var(--warn); }
+.sb-tag.time { background: var(--sunk); color: var(--muted); }
+.sb-steps { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; counter-reset: st; }
+.sb-steps li { counter-increment: st; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
+.sb-steps li::before { content: counter(st); width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.sb-steps li.ok::before { content: "✓"; background: var(--good); border-color: var(--good); color: var(--surface); }
+.sb-steps li.ok { color: var(--muted); }
+.sb-work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.sb-edit, .sb-out { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sb-files { display: flex; gap: 4px; }
+.sb-file { border: 0; padding: 7px 12px; border-radius: 8px 8px 0 0; background: var(--sunk); color: var(--muted); font: 500 0.8rem/1 var(--f-mono); }
+.sb-file[aria-selected="true"] { background: var(--code-bg); color: var(--code-ink); }
+.sb-files + textarea { margin-top: -10px; border-top-left-radius: 0; }
+#sb-code { width: 100%; resize: vertical; border: 0; border-radius: var(--r); padding: 14px 16px; background: var(--code-bg); color: var(--code-ink); font: 400 13.5px/1.6 var(--f-mono); tab-size: 2; white-space: pre; overflow: auto; }
+#sb-frame { width: 100%; height: 220px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; display: block; }
+.sb-status { font-weight: 600; min-height: 1.6em; }
+.sb-status.win { color: var(--good); }
+.sb-status.err { color: var(--bad); font-weight: 500; }
+.sb-note { font-size: 0.85rem; color: var(--muted); }
+.sb-hinttext { background: var(--sunk); border-radius: 8px; padding: 10px 14px; font-size: 0.92rem; max-width: none; }
+.sb-next { display: flex; flex-direction: column; gap: 10px; border-left: 4px solid var(--spark); }
+@media (max-width: 900px) { .sb-work { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { #sb-code { font-size: 16px; } }
 </style>
 
 <div class="shell">
   <nav class="rail" aria-label="Contents">
     <span class="eyebrow">Contents</span>
+    <a href="#try">Try it</a>
     <a href="#stack">The stack</a>
     <a href="#setup">Setup</a>
     <a href="#files">Where things live</a>
@@ -233,7 +275,43 @@ svg.spark { width: 100%; max-width: 460px; height: auto; display: block; }
         <span class="chip"><span class="dot"></span>Chart.js 4.6</span>
         <span class="chip"><span class="dot warn"></span>Accessibility check not run yet</span>
       </div>
+      <a class="cta" href="#try">Start with a 5-minute mission</a>
     </header>
+
+    <!-- TRY IT -->
+    <section id="try">
+      <span class="eyebrow">Try it</span>
+      <h2>Five small missions</h2>
+      <p>Each one takes about five minutes. Change the code and the preview updates as you type. There's nothing to install and nothing you can break.</p>
+      <div class="sb-progress"><span id="sb-count"></span><div class="sb-bar"><div id="sb-fill"></div></div></div>
+      <div class="missions" role="group" aria-label="Missions" id="sb-missions"></div>
+      <div class="panel sb">
+        <div class="sb-brief" id="sb-brief"></div>
+        <div class="sb-work">
+          <div class="sb-edit">
+            <div class="sb-files" role="tablist" aria-label="Files" id="sb-files"></div>
+            <label class="visually-hidden" for="sb-code">Code editor</label>
+            <textarea id="sb-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+            <div class="controls">
+              <button class="btn" id="sb-hint">Hint</button>
+              <button class="btn" id="sb-answer">Show answer</button>
+              <button class="btn" id="sb-reset">Start again</button>
+            </div>
+            <p class="sb-hinttext" id="sb-hinttext" hidden></p>
+            <p class="sb-note">Tab indents. To leave the editor with the keyboard, press Esc.</p>
+          </div>
+          <div class="sb-out">
+            <div class="code-label">Live preview</div>
+            <iframe id="sb-frame" title="Live preview" sandbox="allow-scripts"></iframe>
+            <p class="sb-status" id="sb-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="panel sb-next">
+        <h3>After mission 5: one real change</h3>
+        <p>Open the practice project and open <code>resources/views/components/stat-card.blade.php</code>. Change one Tailwind class on the value, save, and reload <code>http://stack-prep.test/components</code>. That's your first real edit in the stack.</p>
+      </div>
+    </section>
 
     <!-- STACK -->
     <section id="stack">
@@ -787,6 +865,558 @@ $('#cmds').addEventListener('click', async (e) => {
   catch { b.textContent = 'Select and copy'; }
   setTimeout(() => (b.textContent = 'Copy'), 1500);
 });
+
+/* ---------- Try it: sandbox ---------- */
+(() => {
+  const CDN = {
+    tw: 'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4',
+    alpine: 'https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js',
+    chart: 'https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js',
+  };
+  const SITES = [
+    { site: 'Leeds Head Office', region: 'North', kwh: 30412 },
+    { site: 'Birmingham Central', region: 'Midlands', kwh: 27104 },
+    { site: 'Glasgow Yard', region: 'Scotland', kwh: 23890 },
+    { site: 'Derby Works', region: 'Midlands', kwh: 20211 },
+    { site: 'Sheffield Depot', region: 'North', kwh: 18640 },
+    { site: 'Bristol Quay', region: 'South', kwh: 16877 },
+    { site: 'Brighton House', region: 'South', kwh: 10104 },
+    { site: 'Aberdeen Store', region: 'Scotland', kwh: 9310 },
+  ];
+  const SIM_NOTE = 'Livewire needs PHP, and a web page can\'t run PHP. So this preview is a small copy written in JavaScript. It understands simple properties and methods, {{ }}, @if, @foreach, wire:click and wire:model, plus a few Flux tags. Your practice project runs the real thing.';
+
+  const MISSIONS = [
+    {
+      id: 'tailwind', short: 'Tailwind', kind: 'html', tag: 'Real Tailwind 4',
+      title: 'Fix the stat card',
+      why: 'This is the Tailwind you already know. Start here to warm up.',
+      react: 'Nothing new. In Blade you write class="", not className="".',
+      files: [{ name: 'stat-card.html', start:
+`<div class="max-w-xs rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
+  <p class="text-sm text-zinc-500">Electricity</p>
+  <p class="text-xl text-zinc-900">48,210 kWh</p>
+  <span class="rounded-md bg-zinc-100 px-2 py-0.5 text-sm text-zinc-600">↘ −4.2%</span>
+</div>`, answer:
+`<div class="max-w-xs rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
+  <p class="text-sm text-zinc-500">Electricity</p>
+  <p class="text-3xl font-semibold text-zinc-900">48,210 kWh</p>
+  <span class="rounded-md bg-green-100 px-2 py-0.5 text-sm text-green-700">↘ −4.2%</span>
+</div>` }],
+      hint: 'On the number, swap text-xl for text-3xl and add font-semibold. On the badge, swap bg-zinc-100 for bg-green-100 and text-zinc-600 for text-green-700.',
+      steps: [
+        { text: 'Make the number big and bold. Use <code>text-3xl</code> and <code>font-semibold</code>.', ok: (f) => /text-[3-6]xl/.test(f['stat-card.html']) && /font-(semibold|bold|extrabold)/.test(f['stat-card.html']) },
+        { text: 'Usage went down, which is good. Make the badge green with <code>bg-green-100</code> and <code>text-green-700</code>.', ok: (f) => /bg-green-\d+/.test(f['stat-card.html']) && /text-green-\d+/.test(f['stat-card.html']) },
+      ],
+    },
+    {
+      id: 'alpine', short: 'Alpine', kind: 'html', tag: 'Real Alpine.js',
+      title: 'Show, hide and count',
+      why: 'Alpine is the small JavaScript that ships with Livewire. You use it for things that should happen in the browser with no trip to the server, like opening a menu.',
+      react: 'x-data is useState. @click is onClick. x-show is {open && …}. x-text is {clicks}.',
+      files: [{ name: 'details.html', start:
+`<div x-data="{ open: false }" class="max-w-xs rounded-xl border border-zinc-200 bg-white p-5">
+  <button @click="open = !open" class="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm text-white">
+    Show details
+  </button>
+  <p x-show="open" class="mt-3 text-sm text-zinc-600">
+    Meter read on 30 November.
+  </p>
+</div>`, answer:
+`<div x-data="{ open: false, clicks: 0 }" class="max-w-xs rounded-xl border border-zinc-200 bg-white p-5">
+  <button @click="open = !open; clicks++" class="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm text-white">
+    Show details
+  </button>
+  <p x-show="open" class="mt-3 text-sm text-zinc-600">
+    Meter read on 30 November.
+  </p>
+  <p class="mt-3 text-sm text-zinc-500">Clicks: <span x-text="clicks"></span></p>
+</div>` }],
+      hint: 'x-data becomes { open: false, clicks: 0 }. The button becomes @click="open = !open; clicks++". Then add <span x-text="clicks"></span> anywhere inside the outer div.',
+      steps: [
+        { text: 'Press the button in the preview to see it work.', ok: () => true },
+        { text: 'Add a second piece of state. Put <code>clicks: 0</code> inside <code>x-data</code>.', ok: (f) => /x-data="[^"]*clicks\s*:/.test(f['details.html']) },
+        { text: 'Count each press. Add <code>clicks++</code> to the button\'s <code>@click</code>.', ok: (f) => /@click="[^"]*clicks\s*(\+\+|\+=)/.test(f['details.html']) },
+        { text: 'Show the number with <code>&lt;span x-text="clicks"&gt;&lt;/span&gt;</code>.', ok: (f) => /x-text="[^"]*clicks/.test(f['details.html']) },
+      ],
+    },
+    {
+      id: 'counter', short: 'Livewire', kind: 'sim', tag: 'Simulated Livewire',
+      title: 'Your first Livewire component',
+      why: 'This is the big new idea. The state lives in a PHP class on the server. Each click sends a small request, PHP runs your method, and new HTML comes back.',
+      react: 'A public property is useState. A public method is an event handler. wire:click is onClick, but it runs on the server.',
+      files: [
+        { name: 'Counter.php', start:
+`class Counter extends Component
+{
+    public int $count = 0;
+
+    public function increment(): void
+    {
+        $this->count++;
+    }
+}`, answer:
+`class Counter extends Component
+{
+    public int $count = 0;
+
+    public function increment(): void
+    {
+        $this->count++;
+    }
+
+    public function resetCount(): void
+    {
+        $this->count = 0;
+    }
+}` },
+        { name: 'counter.blade.php', start:
+`<flux:card>
+    <flux:heading>Sites checked</flux:heading>
+    <p class="my-3 text-4xl font-semibold">{{ $count }}</p>
+    <flux:button wire:click="increment">Add one</flux:button>
+</flux:card>`, answer:
+`<flux:card>
+    <flux:heading>Sites checked</flux:heading>
+    <p class="my-3 text-4xl font-semibold">{{ $count }}</p>
+    <flux:button wire:click="increment">Add one</flux:button>
+    <flux:button wire:click="resetCount">Reset</flux:button>
+</flux:card>` },
+      ],
+      hint: 'Copy the increment() method, rename it resetCount, and change its body to $this->count = 0; Then copy the flux:button line and change it to wire:click="resetCount".',
+      steps: [
+        { text: 'Press <b>Add one</b> a few times. Watch the request log under the preview.', ok: (f, l, m) => m.maxCount > 0 },
+        { text: 'In <code>Counter.php</code>, add a method <code>resetCount()</code> that sets <code>$this->count = 0;</code>', ok: (f) => /function\s+resetCount\s*\(/.test(f['Counter.php']) },
+        { text: 'In <code>counter.blade.php</code>, add a second button with <code>wire:click="resetCount"</code>.', ok: (f) => /wire:click="resetCount/.test(f['counter.blade.php']) },
+        { text: 'Add a few, then press your new button. The count should go back to 0.', ok: (f, l, m) => m.reset === true },
+      ],
+    },
+    {
+      id: 'filter', short: 'Filter', kind: 'sim', tag: 'Simulated Livewire', data: { sites: SITES },
+      title: 'Make the region filter work',
+      why: 'This is the dashboard in miniature. The dropdown is bound to a PHP property with wire:model. The table should react to it.',
+      react: 'wire:model.live is value plus onChange in one attribute. @foreach is .map(). @if is &&.',
+      files: [
+        { name: 'sites.blade.php', start:
+`<flux:select wire:model.live="region" label="Region">
+    <flux:select.option value="">All regions</flux:select.option>
+    <flux:select.option>North</flux:select.option>
+    <flux:select.option>Midlands</flux:select.option>
+    <flux:select.option>Scotland</flux:select.option>
+    <flux:select.option>South</flux:select.option>
+</flux:select>
+
+<table class="mt-4 w-full text-sm">
+    <thead>
+        <tr class="text-left text-zinc-500">
+            <th class="py-2 font-medium">Site</th>
+            <th class="font-medium">Region</th>
+            <th class="text-right font-medium">Electricity</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach ($sites as $site)
+            <tr class="border-t border-zinc-200">
+                <td class="py-2">{{ $site['site'] }}</td>
+                <td>{{ $site['region'] }}</td>
+                <td class="text-right">{{ number_format($site['kwh']) }} kWh</td>
+            </tr>
+        @endforeach
+    </tbody>
+</table>`, answer:
+`<flux:select wire:model.live="region" label="Region">
+    <flux:select.option value="">All regions</flux:select.option>
+    <flux:select.option>North</flux:select.option>
+    <flux:select.option>Midlands</flux:select.option>
+    <flux:select.option>Scotland</flux:select.option>
+    <flux:select.option>South</flux:select.option>
+</flux:select>
+
+<table class="mt-4 w-full text-sm">
+    <thead>
+        <tr class="text-left text-zinc-500">
+            <th class="py-2 font-medium">Site</th>
+            <th class="font-medium">Region</th>
+            <th class="text-right font-medium">Electricity</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach ($sites as $site)
+            @if ($region === '' || $site['region'] === $region)
+                <tr class="border-t border-zinc-200">
+                    <td class="py-2">{{ $site['site'] }}</td>
+                    <td>{{ $site['region'] }}</td>
+                    <td class="text-right">{{ number_format($site['kwh']) }} kWh</td>
+                </tr>
+            @endif
+        @endforeach
+    </tbody>
+</table>` },
+        { name: 'Sites.php', start:
+`class Sites extends Component
+{
+    public string $region = '';
+
+    // $sites is given to you: 8 fake sites.
+    // Each one has 'site', 'region' and 'kwh'.
+}` },
+      ],
+      hint: 'Put @if ($region === \'\' || $site[\'region\'] === $region) on its own line just above <tr …>, and @endif on its own line just below </tr>.',
+      steps: [
+        { text: 'Pick <b>North</b> in the preview. A request goes out, but the table still shows all 8 sites.', ok: (f, l, m) => m.picked === true },
+        { text: 'Wrap the <code>&lt;tr&gt;</code> in <code>@if ($region === \'\' || $site[\'region\'] === $region)</code> and <code>@endif</code>.', ok: (f) => /@if\s*\(/.test(f['sites.blade.php']) && /@endif/.test(f['sites.blade.php']) },
+        { text: 'Pick <b>North</b> again. Only the 2 North sites should show.', ok: (f, l) => !!(l.state && l.state.region) && l.rows === SITES.filter((s) => s.region === l.state.region).length },
+      ],
+      foot: 'In the real dashboard the filtering is done in PHP, in a computed method, before the template runs. It\'s in the template here so you can see it all in one file.',
+    },
+    {
+      id: 'chart', short: 'Chart.js', kind: 'chart', tag: 'Real Chart.js',
+      title: 'Turn the line into bars',
+      why: 'Chart.js draws the charts. It runs in the browser, and it works the same as it does in a React app.',
+      react: 'The same config object you would pass to react-chartjs-2.',
+      files: [{ name: 'chart.js', start:
+`new Chart(document.getElementById('chart'), {
+  type: 'line',
+  data: {
+    labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+    datasets: [
+      {
+        label: 'Electricity (MWh)',
+        data: [21, 24, 29, 33, 31, 26],
+        borderColor: '#0b7285',
+        backgroundColor: '#0b7285',
+      },
+    ],
+  },
+});`, answer:
+`new Chart(document.getElementById('chart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+    datasets: [
+      {
+        label: 'Electricity (MWh)',
+        data: [21, 24, 29, 33, 31, 26],
+        borderColor: '#0b7285',
+        backgroundColor: '#0b7285',
+      },
+      {
+        label: 'Gas (MWh)',
+        data: [14, 12, 11, 15, 22, 30],
+        borderColor: '#c2410c',
+        backgroundColor: '#c2410c',
+      },
+    ],
+  },
+});` }],
+      hint: 'Change \'line\' to \'bar\'. Then copy the whole { label … } block, paste it after the comma, and change the label, the data and the two colours.',
+      steps: [
+        { text: 'Change <code>type</code> from <code>\'line\'</code> to <code>\'bar\'</code>.', ok: (f, l) => !!(l.charts && l.charts[0] && l.charts[0].type === 'bar') },
+        { text: 'Add a second dataset for gas. Use the data <code>[14, 12, 11, 15, 22, 30]</code> and a different colour.', ok: (f, l) => !!(l.charts && l.charts[0] && l.charts[0].n >= 2) },
+      ],
+    },
+  ];
+
+  /* ----- code that runs inside the preview frame ----- */
+  function bridge(run) {
+    const say = (m) => parent.postMessage(Object.assign({ sb: 1, run: run }, m), '*');
+    window.sbSay = say;
+    window.sbErr = (m) => {
+      let b = document.getElementById('sb-err');
+      if (!b) { b = document.createElement('pre'); b.id = 'sb-err'; b.className = 'sb-err'; document.body.prepend(b); }
+      b.textContent = m; say({ error: String(m) });
+    };
+    addEventListener('error', (e) => window.sbErr(e.message || 'Script error'));
+    const size = () => say({ h: Math.ceil(document.documentElement.getBoundingClientRect().height) });
+    addEventListener('load', () => { size(); new ResizeObserver(size).observe(document.body); });
+  }
+
+  function simRuntime(P) {
+    const root = document.getElementById('app'), logEl = document.getElementById('log');
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    window.number_format = (n) => Number(n).toLocaleString('en-GB');
+    window.strtoupper = (s) => String(s).toUpperCase();
+    window.strtolower = (s) => String(s).toLowerCase();
+    window.count = (a) => a.length;
+    const php = (e) => e.replace(/\$this->/g, 'this.').replace(/->/g, '.').replace(/\$([A-Za-z_]\w*)/g, '$1').replace(/\belseif\b/g, 'else if');
+    const comp = Object.assign({}, P.data || {});
+    const called = [];
+    let dead = false;
+    const fail = (m) => { dead = true; root.innerHTML = ''; window.sbErr(m); };
+
+    const src = P.php.replace(/\/\/[^\n]*/g, '');
+    src.replace(/public\s+(?:\??[\w|]+\s+)?\$(\w+)\s*(?:=\s*([^;]+))?;/g, (m, n, v) => {
+      try { comp[n] = v === undefined ? null : new Function('return (' + v.trim() + ')')(); }
+      catch (e) { fail('PHP error: could not read the value of $' + n); }
+    });
+    const mre = /public\s+function\s+(\w+)\s*\(([^)]*)\)\s*(?::\s*\??\w+\s*)?\{/g;
+    let mm;
+    while ((mm = mre.exec(src))) {
+      let i = mre.lastIndex, d = 1;
+      while (i < src.length && d) { if (src[i] === '{') d++; else if (src[i] === '}') d--; i++; }
+      const body = src.slice(mre.lastIndex, i - 1);
+      const args = mm[2].split(',').map((a) => a.trim().split(/\s+/).pop().replace('$', '')).filter(Boolean);
+      try { Object.defineProperty(comp, mm[1], { value: new Function(...args, php(body)), enumerable: false }); }
+      catch (e) { fail('PHP error in ' + mm[1] + '(): ' + e.message); }
+      mre.lastIndex = i;
+    }
+
+    const flux = (t) => t
+      .replace(/<flux:button\b/g, '<button type="button" data-flux="button"').replace(/<\/flux:button>/g, '</button>')
+      .replace(/<flux:select\.option\b/g, '<option').replace(/<\/flux:select\.option>/g, '</option>')
+      .replace(/<flux:select\b/g, '<select data-flux="select"').replace(/<\/flux:select>/g, '</select>')
+      .replace(/<flux:badge\b/g, '<span data-flux="badge"').replace(/<\/flux:badge>/g, '</span>')
+      .replace(/<flux:heading\b/g, '<h3 data-flux="heading"').replace(/<\/flux:heading>/g, '</h3>')
+      .replace(/<flux:text\b/g, '<p data-flux="text"').replace(/<\/flux:text>/g, '</p>')
+      .replace(/<flux:card\b/g, '<div data-flux="card"').replace(/<\/flux:card>/g, '</div>');
+
+    function compile(t) {
+      let js = 'let __o="";', i = 0, m;
+      const push = (s) => { if (s) js += '__o+=' + JSON.stringify(s) + ';'; };
+      const re = /\{\{--[\s\S]*?--\}\}|\{\{([\s\S]+?)\}\}|@(if|elseif|foreach)\s*\(|@(else|endif|endforeach)\b/g;
+      while ((m = re.exec(t))) {
+        push(t.slice(i, m.index));
+        if (m[1] !== undefined) js += '__o+=__e(' + php(m[1]) + ');';
+        else if (m[2]) {
+          let j = re.lastIndex, d = 1;
+          while (j < t.length && d) { if (t[j] === '(') d++; else if (t[j] === ')') d--; j++; }
+          const ex = t.slice(re.lastIndex, j - 1); re.lastIndex = j;
+          if (m[2] === 'if') js += 'if(' + php(ex) + '){';
+          else if (m[2] === 'elseif') js += '}else if(' + php(ex) + '){';
+          else { const p = ex.split(/\s+as\s+/); js += 'for(const ' + php((p[1] || 'item').trim()) + ' of ' + php(p[0].trim()) + '){'; }
+        } else if (m[3] === 'else') js += '}else{';
+        else if (m[3]) js += '}';
+        i = re.lastIndex;
+      }
+      push(t.slice(i));
+      return new Function('__s', '__e', 'with(__s){' + js + 'return __o;}');
+    }
+    let tpl;
+    try { tpl = compile(flux(P.blade)); }
+    catch (e) { fail('Blade error: ' + e.message + '. Check every @if has an @endif and every @foreach has an @endforeach.'); }
+
+    const view = () => { const o = {}; for (const k in comp) { const v = comp[k]; if (v === null || typeof v !== 'object') o[k] = v; } return o; };
+    const log = (text, cls) => {
+      const li = document.createElement('li'); li.className = cls; li.textContent = text; logEl.appendChild(li);
+      while (logEl.children.length > 6) logEl.removeChild(logEl.firstChild);
+    };
+
+    function render() {
+      let html;
+      try { html = tpl.call(comp, comp, esc); }
+      catch (e) { fail('Blade error: ' + e.message); return 0; }
+      const a = document.activeElement; let sel = null, pos = null;
+      if (a && root.contains(a)) {
+        for (const at of a.attributes) { if (at.name.indexOf('wire:') === 0) { sel = [at.name, at.value]; break; } }
+        try { pos = a.selectionStart; } catch (e) {}
+      }
+      root.innerHTML = html;
+      root.querySelectorAll('select[data-flux="select"][label]').forEach((s, n) => {
+        const l = document.createElement('label'); l.textContent = s.getAttribute('label'); l.dataset.flux = 'label';
+        s.id = s.id || 'flux-select-' + n; l.htmlFor = s.id; s.removeAttribute('label'); s.parentNode.insertBefore(l, s);
+      });
+      const all = Array.from(root.querySelectorAll('*'));
+      all.forEach((el) => {
+        for (const at of el.attributes) {
+          if (at.name.indexOf('wire:model') === 0 && at.value in comp) {
+            const v = comp[at.value];
+            if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;
+          }
+        }
+      });
+      if (sel) {
+        const n = all.find((el) => el.getAttribute(sel[0]) === sel[1]);
+        if (n) { n.focus(); if (pos != null) { try { n.setSelectionRange(pos, pos); } catch (e) {} } }
+      }
+      window.sbSay({ state: view(), rows: root.querySelectorAll('tbody tr').length, called: called.slice() });
+      return html.length;
+    }
+
+    let chain = Promise.resolve(), pending = {};
+    function trip(label, fn) {
+      chain = chain.then(() => new Promise((done) => {
+        if (dead) return done();
+        log('→ POST /livewire/update   ' + label, 'out');
+        root.classList.add('busy');
+        setTimeout(() => {
+          try { Object.assign(comp, pending); pending = {}; fn(); }
+          catch (e) { fail('PHP error: ' + e.message); return done(); }
+          const n = render();
+          if (!dead) log('← 200 OK   ' + n + ' bytes of HTML   state: ' + JSON.stringify(view()), 'in');
+          root.classList.remove('busy'); done();
+        }, 350);
+      }));
+    }
+
+    root.addEventListener('click', (e) => {
+      const el = e.target.closest('[wire\\:click]'); if (!el) return;
+      const call = el.getAttribute('wire:click').trim();
+      const name = call.replace(/\(.*/, '').trim();
+      const full = /\(/.test(call) ? call : call + '()';
+      trip('call ' + full, () => {
+        if (typeof comp[name] !== 'function') throw new Error('there is no method called ' + name + '() in the class');
+        called.push(name);
+        new Function('with(this){' + php(full) + '}').call(comp);
+      });
+    });
+    const modelOf = (el) => {
+      if (!el.attributes) return null;
+      for (const at of el.attributes) { if (at.name.indexOf('wire:model') === 0) return { prop: at.value, live: at.name.indexOf('.live') > 0 }; }
+      return null;
+    };
+    let timer;
+    root.addEventListener('input', (e) => {
+      const el = e.target, m = modelOf(el); if (!m) return;
+      let v = el.type === 'checkbox' ? el.checked : el.value;
+      if (typeof comp[m.prop] === 'number' && v !== '' && !isNaN(v)) v = Number(v);
+      if (!m.live) { pending[m.prop] = v; return; }
+      clearTimeout(timer);
+      timer = setTimeout(() => trip('set $' + m.prop + ' = ' + JSON.stringify(v), () => { comp[m.prop] = v; }), el.tagName === 'SELECT' ? 0 : 300);
+    });
+
+    if (!dead) {
+      const n = render();
+      if (!dead) log('GET the page   first render, ' + n + ' bytes of HTML   state: ' + JSON.stringify(view()), 'in');
+    }
+  }
+
+  /* ----- building the preview document ----- */
+  const S = (attrs, body) => '<scr' + 'ipt' + attrs + '>' + (body || '') + '</scr' + 'ipt>';
+  const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+  const BASE_CSS = '@layer theme,base,components,utilities;html{color-scheme:light}body{margin:0;padding:16px;background:#fff;color:#18181b;font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:1.5}.sb-err{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fee2e2;color:#991b1b;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap}';
+  const SIM_CSS = '@layer components{[data-flux=card]{border:1px solid #e4e4e7;border-radius:12px;padding:20px;background:#fff;max-width:340px;box-shadow:0 1px 2px rgb(0 0 0/.05)}[data-flux=heading]{font-size:.95rem;font-weight:500;color:#52525b}[data-flux=text]{color:#52525b}[data-flux=button]{display:inline-flex;align-items:center;height:40px;padding:0 16px;margin:0 6px 6px 0;border-radius:8px;border:1px solid #d4d4d8;background:#fff;font-size:.9rem;font-weight:500;cursor:pointer}[data-flux=button]:hover{background:#f4f4f5}[data-flux=button][variant=primary]{background:#18181b;color:#fff;border-color:#18181b}[data-flux=label]{display:block;font-size:.88rem;font-weight:500;margin-bottom:6px}[data-flux=select]{height:40px;padding:0 12px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;font-size:.9rem;min-width:200px}[data-flux=badge]{display:inline-flex;padding:2px 8px;border-radius:6px;font-size:.8rem;font-weight:500;background:#f4f4f5;color:#52525b}[data-flux=badge][color=green]{background:#dcfce7;color:#15803d}[data-flux=badge][color=red]{background:#fee2e2;color:#b91c1c}[data-flux=badge][color=amber]{background:#fef3c7;color:#a16207}}#app{transition:opacity .15s}#app.busy{opacity:.55}:focus-visible{outline:3px solid #0b7285;outline-offset:2px}.sb-log{margin-top:16px;border-radius:8px;background:#17212b;color:#e6edf3;padding:10px 12px;font:12px/1.6 ui-monospace,Consolas,monospace}.sb-log b{display:block;color:#8b9bab;font-weight:500;margin-bottom:4px}.sb-log ol{list-style:none;margin:0;padding:0}.sb-log li{white-space:pre-wrap;word-break:break-word}.sb-log li.out{color:#fdba74}.sb-log li.in{color:#7dd3fc}@media (prefers-reduced-motion:reduce){#app{transition:none}}';
+
+  function buildDoc(m, files, run) {
+    const head = (css, libs) => '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preview</title><style>' + BASE_CSS + css + '</style>' + libs + '<body>' + S('', '(' + bridge + ')(' + run + ')');
+    if (m.kind === 'html') return head('', S(' src="' + CDN.tw + '"') + S(' defer src="' + CDN.alpine + '"')) + files[m.files[0].name];
+    if (m.kind === 'chart') {
+      return head('', S(' src="' + CDN.chart + '"')) + '<div style="position:relative;max-width:560px;aspect-ratio:2/1"><canvas id="chart" role="img" aria-label="Chart preview"></canvas></div>' +
+        S('', 'if(!window.Chart){sbErr("Chart.js did not load. Check your connection and try again.")}else{Chart.defaults.animation=false;try{new Function(' + json(files[m.files[0].name]) + ')()}catch(e){sbErr(e.message)}sbSay({charts:Object.values(Chart.instances).map(function(c){return{type:c.config.type,n:c.data.datasets.length}})})}');
+    }
+    const php = m.files.find((f) => /\.php$/.test(f.name) && !/blade/.test(f.name)).name;
+    const blade = m.files.find((f) => /blade\.php$/.test(f.name)).name;
+    return head(SIM_CSS, S(' src="' + CDN.tw + '"')) + '<div id="app"></div><div class="sb-log"><b>Request log (simulated)</b><ol id="log" aria-live="polite"></ol></div>' +
+      S('', '(' + simRuntime + ')(' + json({ php: files[php], blade: files[blade], data: m.data || null }) + ')');
+  }
+
+  /* ----- the page side ----- */
+  const KEY = 'guide-sandbox-v1';
+  let saved = { done: {}, code: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done && s.code) saved = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+
+  const codeEl = $('#sb-code'), frame = $('#sb-frame'), statusEl = $('#sb-status');
+  let mi = MISSIONS.findIndex((m) => !saved.done[m.id]); if (mi < 0) mi = 0;
+  let fi = 0, run = 0, last = {}, mem = {}, timer = null;
+
+  const filesOf = (m) => {
+    const o = {};
+    m.files.forEach((f) => { const s = saved.code[m.id] && saved.code[m.id][f.name]; o[f.name] = typeof s === 'string' ? s : f.start; });
+    return o;
+  };
+  let cur = filesOf(MISSIONS[mi]);
+
+  function renderPills() {
+    const n = MISSIONS.filter((m) => saved.done[m.id]).length;
+    $('#sb-count').textContent = n + ' of ' + MISSIONS.length + ' done';
+    $('#sb-fill').style.width = (100 * n / MISSIONS.length) + '%';
+    $('#sb-missions').innerHTML = MISSIONS.map((m, i) =>
+      `<button class="mpill${saved.done[m.id] ? ' done' : ''}" aria-pressed="${i === mi}" data-i="${i}"><span class="n" aria-hidden="true">${saved.done[m.id] ? '✓' : i + 1}</span>${esc(m.short)}<span class="visually-hidden">${saved.done[m.id] ? ', done' : ''}</span></button>`).join('');
+  }
+
+  function renderBrief() {
+    const m = MISSIONS[mi];
+    $('#sb-brief').innerHTML = `
+      <div class="meta"><span class="eyebrow">Mission ${mi + 1} of ${MISSIONS.length}</span><span class="sb-tag time">About 5 min</span><span class="sb-tag${m.kind === 'sim' ? ' sim' : ''}">${esc(m.tag)}</span></div>
+      <h3 style="font-size:1.4rem">${esc(m.title)}</h3>
+      <p>${esc(m.why)}</p>
+      <p class="muted"><b>React world:</b> ${esc(m.react)}</p>
+      <ol class="sb-steps" id="sb-steps">${m.steps.map((s) => `<li><span>${s.text}</span></li>`).join('')}</ol>
+      ${m.kind === 'sim' ? `<p class="sb-note">${esc(SIM_NOTE)}</p>` : ''}
+      ${m.foot ? `<p class="sb-note">${esc(m.foot)}</p>` : ''}`;
+    $('#sb-files').innerHTML = m.files.map((f, i) => `<button class="sb-file" role="tab" aria-selected="${i === fi}" data-i="${i}">${esc(f.name)}</button>`).join('');
+    $('#sb-files').hidden = m.files.length < 2;
+    codeEl.value = cur[m.files[fi].name];
+    codeEl.rows = Math.max(8, Math.min(24, codeEl.value.split('\n').length + 2));
+    $('#sb-hinttext').hidden = true;
+  }
+
+  function evaluate() {
+    const m = MISSIONS[mi];
+    const oks = m.steps.map((s) => { try { return !!s.ok(cur, last, mem); } catch (e) { return false; } });
+    document.querySelectorAll('#sb-steps li').forEach((li, i) => li.classList.toggle('ok', oks[i]));
+    const all = oks.every(Boolean);
+    if (all && !saved.done[m.id]) { saved.done[m.id] = true; save(); renderPills(); }
+    statusEl.className = 'sb-status';
+    if (last.error) { statusEl.classList.add('err'); statusEl.textContent = 'There is an error in the code. The red box in the preview says what it is.'; }
+    else if (all) {
+      statusEl.classList.add('win');
+      const next = MISSIONS.findIndex((x) => !saved.done[x.id]);
+      statusEl.textContent = next < 0 ? 'Mission done. That is all five. Now try the one real change below.' : 'Mission done. Pick mission ' + (next + 1) + ' when you are ready.';
+    } else statusEl.textContent = saved.done[m.id] ? 'You have done this one before. Feel free to play.' : oks.filter(Boolean).length + ' of ' + oks.length + ' steps done.';
+  }
+
+  function rebuild() {
+    run++; last = {};
+    frame.srcdoc = buildDoc(MISSIONS[mi], cur, run);
+    evaluate();
+  }
+
+  function open(i) {
+    mi = i; fi = 0; mem = {}; cur = filesOf(MISSIONS[mi]);
+    renderPills(); renderBrief(); frame.style.height = '220px'; rebuild();
+  }
+
+  addEventListener('message', (e) => {
+    const d = e.data;
+    if (e.source !== frame.contentWindow || !d || d.sb !== 1 || d.run !== run) return;
+    if (d.h) frame.style.height = Math.max(140, Math.min(d.h + 2, 760)) + 'px';
+    Object.assign(last, d);
+    if (d.state) {
+      if (typeof d.state.count === 'number') {
+        if (d.state.count > 0) mem.maxCount = Math.max(mem.maxCount || 0, d.state.count);
+        if (mem.maxCount > 0 && d.state.count === 0 && d.called && d.called[d.called.length - 1] === 'resetCount') mem.reset = true;
+      }
+      if (d.state.region) mem.picked = true;
+    }
+    if (d.state || d.charts || d.error) evaluate();
+  });
+
+  codeEl.addEventListener('input', () => {
+    const m = MISSIONS[mi];
+    cur[m.files[fi].name] = codeEl.value;
+    saved.code[m.id] = Object.assign({}, cur); save();
+    evaluate();
+    clearTimeout(timer); timer = setTimeout(rebuild, 500);
+  });
+  codeEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { $('#sb-hint').focus(); return; }
+    if (e.key !== 'Tab' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const s = codeEl.selectionStart, en = codeEl.selectionEnd;
+    codeEl.value = codeEl.value.slice(0, s) + '  ' + codeEl.value.slice(en);
+    codeEl.selectionStart = codeEl.selectionEnd = s + 2;
+    codeEl.dispatchEvent(new Event('input'));
+  });
+  $('#sb-missions').addEventListener('click', (e) => {
+    const b = e.target.closest('.mpill'); if (!b) return;
+    open(+b.dataset.i); $(`.mpill[data-i="${mi}"]`).focus();
+  });
+  $('#sb-files').addEventListener('click', (e) => {
+    const b = e.target.closest('.sb-file'); if (!b) return;
+    fi = +b.dataset.i; renderBrief(); evaluate(); $(`.sb-file[data-i="${fi}"]`).focus();
+  });
+  $('#sb-hint').onclick = () => { const h = $('#sb-hinttext'); h.textContent = MISSIONS[mi].hint; h.hidden = !h.hidden; };
+  const setAll = (key) => {
+    const m = MISSIONS[mi];
+    m.files.forEach((f) => { cur[f.name] = f[key] || f.start; });
+    saved.code[m.id] = Object.assign({}, cur); save();
+    mem = {}; renderBrief(); rebuild();
+  };
+  $('#sb-answer').onclick = () => setAll('answer');
+  $('#sb-reset').onclick = () => setAll('start');
+
+  open(mi);
+})();
 
 /* ---------- Contents highlight ---------- */
 const links = [...document.querySelectorAll('.rail a')];
