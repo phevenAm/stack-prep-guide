@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5/lib/codemirror.min.css">
 <style>
 /* Layout: sticky contents rail on the left, one reading column; each section pairs "how it works" with something to click. */
 :root {
@@ -242,9 +243,40 @@ svg.spark { width: 100%; max-width: 460px; height: auto; display: block; }
 .sb-status.err { color: var(--bad); font-weight: 500; }
 .sb-note { font-size: 0.85rem; color: var(--muted); }
 .sb-hinttext { background: var(--sunk); border-radius: 8px; padding: 10px 14px; font-size: 0.92rem; max-width: none; }
+.sb-cheat { display: flex; flex-direction: column; gap: 10px; }
+.sb-cheat summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.sb-cheat[open] summary { margin-bottom: 8px; }
+.sb-cheatlist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.sb-cheatlist li { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr) minmax(0, 190px); gap: 6px 16px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 0.92rem; align-items: baseline; }
+.sb-cheatlist li:last-child { border-bottom: 0; }
+.sb-cheatlist code { justify-self: start; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .sb-cheatlist li { grid-template-columns: minmax(0, 1fr); } }
+.sb-cheat .sb-note { margin-top: 8px; }
 .sb-next { display: flex; flex-direction: column; gap: 10px; border-left: 4px solid var(--spark); }
-@media (max-width: 900px) { .sb-work { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 600px) { #sb-code { font-size: 16px; } }
+@media (max-width: 900px) { .sb-work { grid-template-columns: minmax(0, 1fr); } #sb-wide { display: none; } }
+.sb-work.wide { grid-template-columns: minmax(0, 1fr); }
+.sb-toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.sb-edit .CodeMirror { height: auto; border-radius: var(--r); background: var(--code-bg); color: var(--code-ink); font: 400 13.5px/1.6 var(--f-mono); padding: 8px 0; }
+.sb-files:not([hidden]) ~ .CodeMirror { margin-top: -10px; border-top-left-radius: 0; }
+.sb-edit .CodeMirror-scroll { min-height: 170px; }
+.sb-edit .CodeMirror-gutters { background: var(--code-bg); border-right: 1px solid #2b3a47; }
+.sb-edit .CodeMirror-linenumber { color: var(--code-dim); padding: 0 10px 0 8px; }
+.sb-edit .CodeMirror-cursor { border-left: 2px solid #fff; }
+.sb-edit .CodeMirror-selected, .sb-edit .CodeMirror-focused .CodeMirror-selected { background: #2f4257; }
+.sb-edit .CodeMirror-focused { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cm-s-guide .cm-tag, .cm-s-guide .cm-property { color: #7dd3fc; }
+.cm-s-guide .cm-attribute, .cm-s-guide .cm-qualifier { color: #c4b5fd; }
+.cm-s-guide .cm-string, .cm-s-guide .cm-string-2 { color: #fdba74; }
+.cm-s-guide .cm-keyword { color: #f0abfc; }
+.cm-s-guide .cm-variable-2, .cm-s-guide .cm-variable-3, .cm-s-guide .cm-type { color: #86efac; }
+.cm-s-guide .cm-def { color: #93c5fd; }
+.cm-s-guide .cm-number, .cm-s-guide .cm-atom { color: #fcd34d; }
+.cm-s-guide .cm-comment, .cm-s-guide .cm-meta { color: #8b9bab; }
+.cm-s-guide .cm-bracket, .cm-s-guide .cm-operator, .cm-s-guide .cm-variable { color: #e6edf3; }
+.cm-s-guide .cm-error { color: #fca5a5; }
+.sb-edit div.CodeMirror span.CodeMirror-matchingbracket { color: #fff; background: #3b5068; outline: 1px solid #7dd3fc; }
+.sb-edit div.CodeMirror span.CodeMirror-nonmatchingbracket { color: #fca5a5; }
+@media (max-width: 600px) { #sb-code, .sb-edit .CodeMirror { font-size: 16px; } }
 </style>
 
 <div class="shell">
@@ -287,7 +319,7 @@ svg.spark { width: 100%; max-width: 460px; height: auto; display: block; }
       <div class="missions" role="group" aria-label="Missions" id="sb-missions"></div>
       <div class="panel sb">
         <div class="sb-brief" id="sb-brief"></div>
-        <div class="sb-work">
+        <div class="sb-work" id="sb-work">
           <div class="sb-edit">
             <div class="sb-files" role="tablist" aria-label="Files" id="sb-files"></div>
             <label class="visually-hidden" for="sb-code">Code editor</label>
@@ -296,6 +328,8 @@ svg.spark { width: 100%; max-width: 460px; height: auto; display: block; }
               <button class="btn" id="sb-hint">Hint</button>
               <button class="btn" id="sb-answer">Show answer</button>
               <button class="btn" id="sb-reset">Start again</button>
+              <button class="btn sb-toggle" id="sb-wide" aria-pressed="false">Wider editor</button>
+              <button class="btn sb-toggle" id="sb-wrap" aria-pressed="false">Wrap long lines</button>
             </div>
             <p class="sb-hinttext" id="sb-hinttext" hidden></p>
             <p class="sb-note">Tab indents. To leave the editor with the keyboard, press Esc.</p>
@@ -571,6 +605,14 @@ svg.spark { width: 100%; max-width: 460px; height: auto; display: block; }
   </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5/lib/codemirror.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/xml/xml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/javascript/javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/css/css.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/clike/clike.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5/mode/php/php.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5/addon/edit/matchbrackets.min.js"></script>
 <script>
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -913,6 +955,16 @@ $('#cmds').addEventListener('click', async (e) => {
       title: 'Show, hide and count',
       why: 'Alpine is the small JavaScript that ships with Livewire. You use it for things that should happen in the browser with no trip to the server, like opening a menu.',
       react: 'x-data is useState. @click is onClick. x-show is {open && …}. x-text is {clicks}.',
+      cheat: [
+        ['x-data="{ open: false }"', 'Holds the state for this element and everything inside it.', 'useState'],
+        ['x-show="open"', 'Shows or hides the element. It stays in the page.', 'style display none'],
+        ['x-if="open"', 'Adds or removes the element. Goes on a <template> tag.', '{open && …}'],
+        ['x-text="clicks"', 'Prints a value as the element\'s text.', '{clicks}'],
+        ['x-model="email"', 'Ties an input to a value, both ways.', 'value plus onChange'],
+        ['x-on:click="…" or @click="…"', 'Runs code on an event. @ is the short form.', 'onClick'],
+        ['x-bind:class="…" or :class="…"', 'Sets an attribute from a value. : is the short form.', 'className={…}'],
+        ['x-for="site in sites"', 'Repeats an element for each item. Goes on a <template> tag.', '.map()'],
+      ],
       files: [{ name: 'details.html', start:
 `<div x-data="{ open: false }" class="max-w-xs rounded-xl border border-zinc-200 bg-white p-5">
   <button @click="open = !open" class="rounded-lg bg-zinc-900 px-3 py-1.5 text-sm text-white">
@@ -934,9 +986,9 @@ $('#cmds').addEventListener('click', async (e) => {
       hint: 'x-data becomes { open: false, clicks: 0 }. The button becomes @click="open = !open; clicks++". Then add <span x-text="clicks"></span> anywhere inside the outer div.',
       steps: [
         { text: 'Press the button in the preview to see it work.', ok: () => true },
-        { text: 'Add a second piece of state. Put <code>clicks: 0</code> inside <code>x-data</code>.', ok: (f) => /x-data="[^"]*clicks\s*:/.test(f['details.html']) },
-        { text: 'Count each press. Add <code>clicks++</code> to the button\'s <code>@click</code>.', ok: (f) => /@click="[^"]*(clicks\s*(\+\+|\+=)|\+\+\s*clicks|clicks\s*=\s*clicks\s*\+|clicks\s*=\s*\d+\s*\+\s*clicks)/.test(f['details.html']) },
-        { text: 'Show the number with <code>&lt;span x-text="clicks"&gt;&lt;/span&gt;</code>.', ok: (f) => /x-text="[^"]*clicks/.test(f['details.html']) },
+        { text: 'Add a second piece of state. Put <code>clicks: 0</code> inside <code>x-data</code>.', ok: (f) => /x-data=["'][^"']*clicks\s*:/.test(f['details.html']) },
+        { text: 'Count each press. Add <code>clicks++</code> to the button\'s <code>@click</code>.', ok: (f) => /@click=["'][^"']*(clicks\s*(\+\+|\+=)|\+\+\s*clicks|clicks\s*=\s*clicks\s*\+|clicks\s*=\s*\d+\s*\+\s*clicks)/.test(f['details.html']) && !/clicks\s*=\s*clicks\s*\+\+/.test(f['details.html']) },
+        { text: 'Show the number with <code>&lt;span x-text="clicks"&gt;&lt;/span&gt;</code>.', ok: (f) => /x-text=["'][^"']*clicks/.test(f['details.html']) },
       ],
     },
     {
@@ -1304,7 +1356,41 @@ $('#cmds').addEventListener('click', async (e) => {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done && s.code) saved = s; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
 
-  const codeEl = $('#sb-code'), frame = $('#sb-frame'), statusEl = $('#sb-status');
+  const codeEl = $('#sb-code'), frame = $('#sb-frame'), statusEl = $('#sb-status'), workEl = $('#sb-work');
+
+  /* Editor: CodeMirror when it loads, the plain textarea when it does not. */
+  let cm = null, silent = false;
+  const modeFor = (name) => /\.js$/.test(name) ? 'javascript' : /blade\.php$|\.html$/.test(name) ? 'htmlmixed' : /\.php$/.test(name) ? 'text/x-php' : null;
+  if (window.CodeMirror) {
+    try {
+      cm = CodeMirror.fromTextArea(codeEl, {
+        lineNumbers: true, matchBrackets: true, theme: 'guide', tabSize: 2, indentUnit: 2, indentWithTabs: false,
+        viewportMargin: Infinity, lineWrapping: !!saved.wrap,
+        extraKeys: {
+          Tab: (c) => { if (c.somethingSelected()) c.indentSelection('add'); else c.replaceSelection('  ', 'end'); },
+          'Shift-Tab': (c) => c.indentSelection('subtract'),
+          Esc: () => $('#sb-hint').focus(),
+        },
+      });
+      cm.getInputField().setAttribute('aria-label', 'Code editor');
+      cm.on('change', () => { if (!silent) edited(cm.getValue()); });
+    } catch (e) { cm = null; }
+  }
+  function setCode(v, name) {
+    if (cm) {
+      silent = true; cm.setOption('mode', modeFor(name)); cm.setOption('indentUnit', /\.php$/.test(name) ? 4 : 2);
+      cm.setValue(v); cm.clearHistory(); silent = false;
+    } else {
+      codeEl.value = v; codeEl.rows = Math.max(8, Math.min(30, v.split('\n').length + 2));
+    }
+  }
+  function applyView() {
+    workEl.classList.toggle('wide', !!saved.wide);
+    $('#sb-wide').setAttribute('aria-pressed', !!saved.wide);
+    $('#sb-wrap').setAttribute('aria-pressed', !!saved.wrap);
+    if (cm) { cm.setOption('lineWrapping', !!saved.wrap); cm.refresh(); }
+    else { codeEl.wrap = saved.wrap ? 'soft' : 'off'; codeEl.style.whiteSpace = saved.wrap ? 'pre-wrap' : 'pre'; }
+  }
   let mi = MISSIONS.findIndex((m) => !saved.done[m.id]); if (mi < 0) mi = 0;
   let fi = 0, run = 0, last = {}, mem = {}, timer = null;
 
@@ -1331,12 +1417,12 @@ $('#cmds').addEventListener('click', async (e) => {
       <p>${esc(m.why)}</p>
       <p class="muted"><b>React world:</b> ${esc(m.react)}</p>
       <ol class="sb-steps" id="sb-steps">${m.steps.map((s) => `<li><span>${s.text}</span></li>`).join('')}</ol>
+      ${m.cheat ? `<details class="sb-cheat" open><summary>Cheat sheet: the main Alpine directives</summary><ul class="sb-cheatlist">${m.cheat.map((r) => `<li><code>${esc(r[0])}</code><span>${esc(r[1])}</span><span class="muted">React: ${esc(r[2])}</span></li>`).join('')}</ul><p class="sb-note">These are called directives. There are about fifteen in total. These eight cover most day-to-day work.</p></details>` : ''}
       ${m.kind === 'sim' ? `<p class="sb-note">${esc(SIM_NOTE)}</p>` : ''}
       ${m.foot ? `<p class="sb-note">${esc(m.foot)}</p>` : ''}`;
     $('#sb-files').innerHTML = m.files.map((f, i) => `<button class="sb-file" role="tab" aria-selected="${i === fi}" data-i="${i}">${esc(f.name)}</button>`).join('');
     $('#sb-files').hidden = m.files.length < 2;
-    codeEl.value = cur[m.files[fi].name];
-    codeEl.rows = Math.max(8, Math.min(24, codeEl.value.split('\n').length + 2));
+    setCode(cur[m.files[fi].name], m.files[fi].name);
     $('#sb-hinttext').hidden = true;
   }
 
@@ -1381,13 +1467,14 @@ $('#cmds').addEventListener('click', async (e) => {
     if (d.state || d.charts || d.error) evaluate();
   });
 
-  codeEl.addEventListener('input', () => {
+  codeEl.addEventListener('input', () => edited(codeEl.value));
+  function edited(value) {
     const m = MISSIONS[mi];
-    cur[m.files[fi].name] = codeEl.value;
+    cur[m.files[fi].name] = value;
     saved.code[m.id] = Object.assign({}, cur); save();
     evaluate();
     clearTimeout(timer); timer = setTimeout(rebuild, 500);
-  });
+  }
   codeEl.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { $('#sb-hint').focus(); return; }
     if (e.key !== 'Tab' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -1414,6 +1501,9 @@ $('#cmds').addEventListener('click', async (e) => {
   };
   $('#sb-answer').onclick = () => setAll('answer');
   $('#sb-reset').onclick = () => setAll('start');
+  $('#sb-wide').onclick = () => { saved.wide = !saved.wide; save(); applyView(); };
+  $('#sb-wrap').onclick = () => { saved.wrap = !saved.wrap; save(); applyView(); };
+  applyView();
 
   open(mi);
 })();
