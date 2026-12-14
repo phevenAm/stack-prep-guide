@@ -954,9 +954,9 @@ $('#cmds').addEventListener('click', async (e) => {
       id: 'alpine', short: 'Alpine', kind: 'html', tag: 'Real Alpine.js',
       title: 'Show, hide and count',
       why: 'Alpine is the small JavaScript that ships with Livewire. You use it for things that should happen in the browser with no trip to the server, like opening a menu.',
-      react: 'x-data is useState. @click is onClick. x-show is {open && …}. x-text is {clicks}.',
+      react: 'x-data is the whole component: its state and its functions together. @click is onClick. x-show hides with CSS. x-text is {clicks}.',
       cheat: [
-        ['x-data="{ open: false }"', 'Holds the state for this element and everything inside it.', 'useState'],
+        ['x-data="{ open: false }"', 'Holds the state and the functions for this element and everything inside it.', 'the component itself, state plus handlers'],
         ['x-show="open"', 'Shows or hides the element. It stays in the page.', 'style display none'],
         ['x-if="open"', 'Adds or removes the element. Goes on a <template> tag.', '{open && …}'],
         ['x-text="clicks"', 'Prints a value as the element\'s text.', '{clicks}'],
